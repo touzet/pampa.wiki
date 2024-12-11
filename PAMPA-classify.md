@@ -2,6 +2,15 @@ PAMPA CLASSIFY provides essential features for species identification. It takes 
 
 ## Quick start
 
+In the most basic usage, the command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1.
+
+```
+python3 pampa_light.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
+```
+
+* -s SPECTRA:  Path to the spectra files. Authorized formats are  cvs, mgd and mzML. csv and mgd files should contain one spectrum per file. mzML files can contain several spectra
+*  -e ERROR:  Maximal error margin tolerance for the observation (in Dalton or ppm). 
+*  -o OUTPUT:   Output path (should include the output file name)
 
 
 ## Command-line
