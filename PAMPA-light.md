@@ -15,13 +15,13 @@ usage: python3 pampa_light.py
 	[-l LIMIT]
 ```
 
-### Command-Line Example
+As an example, the command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin for masses is set to 0.1.
 
 ```
 python3 pampa_light.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
 ```
 
-This command executes the program on all mass spectra within the 'SpectraFolder' directory, compiling the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin for masses is set to 0.1.
+
 
 ## Options
 
