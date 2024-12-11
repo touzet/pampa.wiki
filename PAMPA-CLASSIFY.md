@@ -1,5 +1,7 @@
 PAMPA CLASSIFY provides essential tools for species identification. It processes a set of mass spectra as input and determines the best taxonomic assignment for each spectrum using a curated collection of peptide markers. Users also have the option to provide their own customized set of peptide markers and taxonomies for species. Furthermore, when marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion.
 
+PAMPA is  capable of processing any number of mass spectra in a single run and conducting in-depth exploration of diverse assignment possibilities within the taxonomic space.
+
 
 
 ## Quick start
