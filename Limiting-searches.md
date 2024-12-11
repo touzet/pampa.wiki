@@ -1,21 +1,35 @@
 
 
-It is possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, or PTMs. For that, you can that follow  these guidelines:
+It is possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc. 
+
+For that, you can that follow  these general guidelines:
 
 * Create a text file.
-* Each line in the file should comprise one or several of these fields:
-	- "OS=" for authorized taxon names  
+* Each line in the file should comprise one or several of these fields :
+	- <OS=> for authorized taxon names  
  	- "OX=" for authorized taxids	
 	- "GN=" for authorized gene names
 	- "PTM=" for authorized PTMs
 	- "SeqID=" for authorized sequence identifiers
+        - <Deamidation=> for selection of marker names for which deamidation will be applied
+        - <Status=> will use only peptide markers with specified status
+
+
 
 * Separate multiple elements for a field with commas.
+
+The limit file can comprise an arbitrary number of lines, with each line representing a distinct constraint. The resulting selection is determined by the union of all these constraints.
+
+In the presence of a taxonomy (as is the case with PAMPA light), the OS and OX fields become applicable to clades at any taxonomic rank (e.g. genus, family, order). In such instances, the constraint will choose all descendants accordingly. 
+
+
+## Examples for peptide tables
 
 For example, If you want to limit your search to a specific set of organisms, your file might look like this: 
 ```
 OS= Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus   
 ```   
+
 Of course, you can combine constraints to narrow down your search. For instance, limiting the search to markers coming from COL1A2 gives:
 ```
 OS=Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus GN=COL1A2
@@ -26,7 +40,7 @@ Assume now that you want to further refine this selection and  exclude certain P
 ```
 OS=Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus GN=COL1A1 PTM=O
 ```  
-The limit file can comprise an arbitrary number of lines, with each line representing a distinct constraint. The resulting selection is determined by the union of all these constraints.
+
 
 Finally, in the presence of a taxonomy (as is the case with PAMPA light), the OS and OX fields become applicable to clades at any taxonomic rank (e.g. genus, family, order). In such instances, the constraint will choose all descendants accordingly. 
 
