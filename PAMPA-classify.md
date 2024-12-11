@@ -1,7 +1,8 @@
-
-PAMPA CLASSIFY represents an advanced version of PAMPA light, offering users the capability to utilize their personalized set of marker peptides and taxonomies for species assignment. Additionally, in situations where no marker peptides are available, it is possible to supply FASTA sequences for the automatic inference of peptides through in silico digestion.
+PAMPA CLASSIFY provides essential features for species identification. It takes a set of mass spectra as input and attempts to determine the best taxonomic assignment for each of them through the utilization of a curated compilation of peptide markers. It also offers users the capability to utilize their personalized set of peptide markers and taxonomies for species. Additionally, in situations where no marker peptides are available, it is possible to supply FASTA sequences for the automatic inference of peptides through in silico digestion.
 
 ## Quick start
+
+
 
 ## Command-line
 
