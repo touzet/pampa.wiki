@@ -3,9 +3,9 @@
 
 ## General principle, syntax of a limit file
 
-It is possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a //limit file// that will contain a list of constraints.
+It is possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a _limit file_ that contains a list of constraints.
 
-You can that follow  these general guidelines:
+The creation of a limit file follows  these general guidelines:
 
 * Create a text file.
 * Each line in the file should comprise one or several of these fields :
@@ -17,8 +17,6 @@ You can that follow  these general guidelines:
         - "Deamidation=" for selection of marker names for which deamidation will be applied
         - "Status=" will use only peptide markers with specified status
 
-
-
 * Separate multiple elements for a field with commas.
 
 The limit file can comprise an arbitrary number of lines, with each line representing a distinct constraint. The resulting selection is determined by the union of all these constraints.
@@ -28,7 +26,7 @@ In the presence of a taxonomy (as is the case with PAMPA light), the OS and OX f
 
 ## Examples for peptide tables
 
-For example, If you want to limit your search to a specific set of organisms, your file might look like this: 
+If you want to limit your search to a specific set of organisms, your file might look like this: 
 ```
 OS= Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus   
 ```   
@@ -39,10 +37,11 @@ OS=Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus GN=COL1A2
 ```  
 This means that the search will focus on markers from COL1A2 within the specified organisms.
 
-Assume now that you want to further refine this selection and  exclude certain PTMs, such as deamidation and  phosporylation. Then you have to add one contraint to authorize only proline oxylation. This gives:
+Assume now that you want to further refine this selection and  exclude certain PTMs, such as deamidation and  phosporylation. Then you have to add one contraint to authorize only hydroxylation. This gives:
 ```
-OS=Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus GN=COL1A1 PTM=O
+OS=Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus GN=COL1A1 PTM=H
 ```  
+
 
 
 Finally, in the presence of a taxonomy (as is the case with PAMPA light), the OS and OX fields become applicable to clades at any taxonomic rank (e.g. genus, family, order). In such instances, the constraint will choose all descendants accordingly. 
