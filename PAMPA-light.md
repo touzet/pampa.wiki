@@ -23,6 +23,7 @@ python3 pampa_light.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
 
 
 
+
 ## Options
 
 #### Mass spectra (-s) 
