@@ -3,13 +3,13 @@ The first line starts with a greater-than character (&gt;) followed by some sequ
 
 _OS_ : scientific name of the organism
 
-_OX_ : taxonomic identifier of the organism, such as assigned by the NCBI (for example). This identifier should be the same as the one used in the taxonomy file. 
+_OX_ : taxonomic identifier of the organism
 
 _GN_ : gene name
 
-The other lines are the sequence representation, with one letter per amino acid.
+Other fields are ignored, which means that Uniprot sequences are recognized.
+The other lines of the file are the sequence representation, with one letter per amino acid.
 
-For example:
  
 ```
 >P02453 OS=Bos taurus OX=9913 GN=COL1A1 
@@ -19,3 +19,10 @@ GPRGPAGPPGRDGIPGQPGLPGPPGPPGPPGPPGLGGNFAPQLSYGYDEKSTGISVPGPM
 GPSGPRGLPGPPGAPGPQGFQGPPGEPGEPGASGPMGPRGPPGPPGKNGDDGEAGKPGRP
 GERGPPGPQGARGLPGTAGLPGMKGHRGFSGLDGAKGDAGPAGPKGEPGSPGENGAPGQM
 ```
+
+### Note on the taxonomic identifier OX
+
+The  main purpose of the taxonomic identifier is to create a link between the taxon and the taxonomy.
+So, if you use the NCBI taxonomy, you should also use NCBI TaxID in the FASTA heading. These TaxIDs can be found here : <https://www.ncbi.nlm.nih.gov/taxonomy>. Sequences downloaded from [Uniprot](https://www.uniprot.org/) come with the NCBI TaxID.
+
+
