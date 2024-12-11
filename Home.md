@@ -9,7 +9,7 @@ PAMPA has three main components:
 
 **What PAMPA does not do:**  it does not handle the standard preprocessing and cleaning of MS spectra (calibration, replicates, deisotoping). These steps should be carried out by external scripts.
 
-####Table of contents
+#### Table of contents
 
 * [[Peptide tables]]
 * [[FASTA sequences]]
