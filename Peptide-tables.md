@@ -26,4 +26,12 @@ Most of these fields are optional and are here for reference and traceability. O
 
 Lastly, you have the option to include additional fields (i.e., extra columns) for your own purposes. These fields will be disregarded by PAMPA.
 
-Where to find peptide tables, how to generate them ? Several pre-defined tables are included with the PAMPA code, accessible in the Peptide_tables directory. Please avoid relocating or altering these files, as they are utilized by PAMPA LIGHT. Additionally, you can manually create peptide table files using any spreadsheet software and opting for the TSV export format. Alternatively, [PAMPA CRAFT](https://github.com/touzet/pampa/blob/main/README.md#PAMPA-CRAFT) offers automated methods for generating peptide tables.
+## Where to find peptide tables, how to generate them ? 
+
+There are several ways to obtain peptide tables.
+
+*  Several pre-defined tables are included with the PAMPA code, accessible in the Peptide_tables directory. Please avoid relocating or altering these files, as they are utilized by PAMPA LIGHT. 
+
+* You can manually create peptide table files using any spreadsheet software and opting for the TSV export format. 
+
+* [PAMPA CRAFT](https://github.com/touzet/pampa/blob/main/README.md#PAMPA-CRAFT) offers automated or semi-automated methods for generating peptide tables.
