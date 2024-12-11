@@ -1,4 +1,4 @@
-# Definition
+## Definition
 
 Peptide markers are organized within peptide tables, which are TSV files where each column corresponds to a field. Fourteen fields are recognized by the program.
 
@@ -26,7 +26,7 @@ Most of these fields are optional and are here for reference and traceability. O
 
 Lastly, you have the option to include additional fields (i.e., extra columns) for your own purposes. These fields will be disregarded by PAMPA.
 
-# Where to find peptide tables, how to generate them ? 
+## Where to find peptide tables, how to generate them ? 
 
 There are several ways to obtain peptide tables.
 
