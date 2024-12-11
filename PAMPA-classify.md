@@ -48,7 +48,7 @@ Hereafter, we provide description of **-p**, **-f**, **-d**, **-t**, **-n**, and
 
 ### Peptide table (-p)
 
-This option allows you to employ your own set of marker peptides. This set should be structured within a _peptide table_, formatted as a TSV (Tab-Separated Values) file. The specific format details for peptide tables are descrided  in the [Peptide tables](#Peptide-tables) section.  
+This option allows you to employ your own set of marker peptides. This set should be structured within a _peptide table_, formatted as a TSV (Tab-Separated Values) file. The specific format details for peptide tables are described  in the [[Peptide tables|Peptide tables]] section.  
 
 Note that you can specify multiple peptide tables by using the -p option repeatedly.  
 
