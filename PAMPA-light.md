@@ -33,7 +33,7 @@ python3 pampa_light.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
  - _MGF format_: Mascot Generic Format
  - _mzML format_: see https://www.psidev.info/mzML
     
-In all cases, we recommend deisotoping the mass spectra before processing them.
+In all cases, we recommend deisotoping and calibrating the mass spectra before processing them.
 
 #### Error margin tolerance (-e)
 
@@ -44,7 +44,7 @@ In all cases, we recommend deisotoping the mass spectra before processing them.
 #### <a id="peptide"></a>Organism selection (-- mammals)
 
 
-[Required] PAMPA LIGHT utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for species identification. The markers are accessible through _peptide tables_, which are stored in TSV files distributed with the code (see the [[Peptide tables][Peptie table]] page), together with the taxonomy (see the [Taxonomy](#Taxonomy) section). Please avoid relocating or altering these files, as it may damage the behaviour of PAMPA.
+[Required] PAMPA LIGHT utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for species identification. The markers are accessible through _peptide tables_, which are stored in TSV files distributed with the code (see the [Peptide tables](Peptide tables)  page), together with the taxonomy (see the [Taxonomy](#Taxonomy) section). Please avoid relocating or altering these files, as it may damage the behaviour of PAMPA.
 
 If you want to use custom peptide tables, with your own set of peptide markers, you may use PAMPA CLASSIFY, instead of PAMPA LIGHT. 
 PAMPA CLASSIFY is an advanced version of PAMPA LICHT, which allows for more flexibility.
