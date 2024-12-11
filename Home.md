@@ -3,4 +3,4 @@
 
 Table of contents
 
-* [Peptide tables](peptide_tables)
+* [Peptide tables](Peptide tables)
