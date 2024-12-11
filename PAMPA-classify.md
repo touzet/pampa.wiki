@@ -1,16 +1,22 @@
-PAMPA CLASSIFY provides essential features for species identification. It takes a set of mass spectra as input and attempts to determine the best taxonomic assignment for each of them through the utilization of a curated compilation of peptide markers. It also offers users the capability to utilize their personalized set of peptide markers and taxonomies for species. Additionally, in situations where no marker peptides are available, it is possible to supply FASTA sequences for the automatic inference of peptides through in silico digestion.
+PAMPA CLASSIFY provides essential tools for species identification. It processes a set of mass spectra as input and determines the best taxonomic assignment for each spectrum using a curated collection of peptide markers. Users also have the option to provide their own customized set of peptide markers and taxonomies for species. Furthermore, when marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion.
+
+
 
 ## Quick start
 
-In the most basic usage, the command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1.
+In its most basic usage, you only need to know three parameters:
+
+*  -s:  Path to the spectra files. Authorized formats are  cvs, mgd and mzML. csv and mgd files should contain one spectrum per file. mzML files can contain several spectra
+*  -e:  Maximal error margin tolerance for the observation (in Dalton or ppm). 
+*  -o:   Output path (should include the output file name)
+
+The command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1.
 
 ```
 python3 pampa_light.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
 ```
 
-* -s SPECTRA:  Path to the spectra files. Authorized formats are  cvs, mgd and mzML. csv and mgd files should contain one spectrum per file. mzML files can contain several spectra
-*  -e ERROR:  Maximal error margin tolerance for the observation (in Dalton or ppm). 
-*  -o OUTPUT:   Output path (should include the output file name)
+
 
 
 ## Command-line
