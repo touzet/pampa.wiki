@@ -35,7 +35,7 @@ python3 pampa_light.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
     
 In all cases, we recommend deisotoping the mass spectra before processing them.
 
-#### Error margin (-e)
+#### Error margin tolerance (-e)
 
 [Required] The error margin is related to the resolution of the mass spectrometer, that is its ability to distinguish closely spaced peaks. We employ it to set an upper bound on the deviation between a peak and the theoretical mass of the marker peptide. This option can be expressed in Daltons or in ppm.
  -  If the value is smaller than 1, it is assumed to be in Da (Daltons). In this case, recommended values are  0.1 for maldi TOF, and 0.01 for maldi FT.
@@ -44,8 +44,10 @@ In all cases, we recommend deisotoping the mass spectra before processing them.
 #### <a id="peptide"></a>Organism selection (-- mammals)
 
 
-[Required] PAMPA LIGHT utilizes a predefined set of marker peptides in conjunction with the NCBI taxonomy for species identification. The markers are accessible through _peptide tables_, which are stored in TSV files distributed with the code (see the [Peptide tables](#Peptide-tables) section), together with the taxonomy (see the [Taxonomy](#Taxonomy) section).
+[Required] PAMPA LIGHT utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for species identification. The markers are accessible through _peptide tables_, which are stored in TSV files distributed with the code (see the [[Peptide tables][Peptie table]] page), together with the taxonomy (see the [Taxonomy](#Taxonomy) section). Please avoid relocating or altering these files, as it may damage the behaviour of PAMPA.
 
+If you want to use custom peptide tables, with your own set of peptide markers, you may use PAMPA CLASSIFY, instead of PAMPA LIGHT. 
+PAMPA CLASSIFY is an advanced version of PAMPA LICHT, which allows for more flexibility.
 
 #### <a id="limit"></a> Limiting search (-l)
 
