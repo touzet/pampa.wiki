@@ -1,18 +1,19 @@
+**PAMPA (Protein Analysis by Mass Spectrometry for Ancient Species)** is a versatile software suite designed to efficiently manage a wide range of tasks related to peptide markers in ZooMS (Zooarchaeology by Mass Spectrometry).
 
-PAMPA has three main components:
+It has three main components:
 
-* it defines an open format for describing, storing, and sharing peptide markers, with [[peptide tables]].
+* an open format, called  [[peptide tables]], for describing, storing, and sharing peptide markers
 
-* it offers a suite of modules to  manage peptide markers within this format: [[PAMPA CRAFT]]
+* a module to  create and manage peptide markers within this format: [[PAMPA CRAFT]]
 
-* it also includes a module for taxonomic assignment of MALDI spectra, compatible with both MALDI-TOF and MALDI-FT-ICR spectra: [[PAMPA CLASSIFY]]
+* a module for species identification from MALDI spectra, compatible with both MALDI-TOF and MALDI-FT-ICR spectra: [[PAMPA CLASSIFY]]
 
 **What PAMPA does not do:**  it does not handle the standard preprocessing and cleaning of MS spectra (calibration, replicates, deisotoping). These steps should be carried out by external scripts.
 
-#### Table of contents
+### Table of contents
 
 * [[Peptide tables]]
 * [[FASTA sequences]]
 * [[PTM description]]
 
-We recommend starting by reviewing the general formats and definitions introduced in [[peptide tables]], [[Taxonomy]], [[FASTA sequences]] pages, as they cover fundamental concepts shared across both scripts.  Afterwards, you may refer to the comprehensive documentation of  [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]] for more in-depth details.
+We recommend starting by reviewing the general formats and definitions introduced in the [[peptide tables]] page, as they cover fundamental concepts shared across both scripts.  Afterwards, you may refer to the comprehensive documentation of  [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]] for more in-depth details.
