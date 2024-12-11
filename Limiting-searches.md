@@ -1,18 +1,20 @@
+[TOC]
 
+## General principle, syntax of a limit file
 
-It is possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc. 
+It is possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a //limit file// that will contain a list of constraints.
 
-For that, you can that follow  these general guidelines:
+You can that follow  these general guidelines:
 
 * Create a text file.
 * Each line in the file should comprise one or several of these fields :
-	- ++OS=++ for authorized taxon names  
+	- "OS=" for authorized taxon names  
  	- "OX=" for authorized taxids	
 	- "GN=" for authorized gene names
 	- "PTM=" for authorized PTMs
 	- "SeqID=" for authorized sequence identifiers
-        - <Deamidation=> for selection of marker names for which deamidation will be applied
-        - <Status=> will use only peptide markers with specified status
+        - "Deamidation=" for selection of marker names for which deamidation will be applied
+        - "Status=" will use only peptide markers with specified status
 
 
 
