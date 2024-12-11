@@ -6,7 +6,7 @@ For that, you can that follow  these general guidelines:
 
 * Create a text file.
 * Each line in the file should comprise one or several of these fields :
-	- <OS=> for authorized taxon names  
+	- ++OS=++ for authorized taxon names  
  	- "OX=" for authorized taxids	
 	- "GN=" for authorized gene names
 	- "PTM=" for authorized PTMs
