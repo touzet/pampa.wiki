@@ -1,3 +1,5 @@
+![](https://github.com/touzet/pampa/blob/55aeb49bfda3d22bf2275ddcad406c27dcef8bca/img/pampa_logo.png)
+
 **PAMPA (Protein Analysis by Mass Spectrometry for Ancient Species)** is a versatile software suite designed to efficiently manage a wide range of tasks related to peptide markers in ZooMS (Zooarchaeology by Mass Spectrometry).
 
 It has three main components:
