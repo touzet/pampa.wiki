@@ -14,6 +14,7 @@ It has three main components:
 
 * [[Peptide tables]]
 * [[FASTA sequences]]
-* [[PTM description]]
+* [[PTMs]]
+* [[Mass spectra]]
 
 We recommend starting by reviewing the general formats and definitions introduced in the [[peptide tables]] page, as they cover fundamental concepts shared across both scripts.  Afterwards, you may refer to the comprehensive documentation of  [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]] for more in-depth details.
