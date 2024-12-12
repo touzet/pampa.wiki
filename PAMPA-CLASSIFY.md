@@ -8,14 +8,14 @@ PAMPA is  capable of processing any number of mass spectra in a single run and c
 
 In its most basic usage, you only need to know three parameters:
 
-*  -s:  Path to the spectra files. Authorized formats are  cvs, mgd and mzML. csv and mgd files should contain one spectrum per file. mzML files can contain several spectra
-*  -e:  Maximal error margin tolerance for the observation (in Dalton or ppm). 
-*  -o:   Output path (should include the output file name)
+*  -s:  Path to the spectra files. Authorized formats are cvs, mgd and mzML. 
+*  -e:  Error margin tolerance for the peaks (in Dalton or ppm). 
+*  -o:  Output path (should include the output file name)
 
 The command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1.
 
 ```
-python3 pampa_light.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
+python3 pampa_classify.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
 ```
 
 
@@ -65,33 +65,27 @@ options for suboptimal solutions:
 ```
 
 
-## General options
+## Required options
 
 #### Mass spectra (-s) 
 
-[Required] The program processes a batch of mass spectra simultaneously. All mass spectra files are contained within the same folder, with one file dedicated to each mass spectrum. These files should have one of the following extensions: .csv or .txt (in CSV format), .mgf (in MGF format), or .mzML (in mzML format). Any other files present will be disregarded. You can specify the path to the folder using the '-s' option.
+The program processes a batch of mass spectra simultaneously. All mass spectra files are contained within the same folder, with one of the following extensions: .csv or .txt (in CSV format), .mgf (in MGF format), or .mzML (in mzML format). Any other files present will be disregarded. 
 
- - _CSV format_: It consists of two columns. The first column is designated for mass (m/z), and the second column records intensity (I). Columns are separated by either a comma (',') or a semicolon (';'). The initial row serves as the header.
- - _MGF format_: Mascot Generic Format
- - _mzML format_: see https://www.psidev.info/mzML
-    
-In all cases, we strongly recommend deisotoping and calibrating the mass spectra before processing them.
-
+ 
 #### Error margin tolerance (-e)
 
-[Required] The error margin is related to the resolution of the mass spectrometer, that is its ability to distinguish closely spaced peaks. We employ it to set an upper bound on the deviation between a peak and the theoretical mass of the marker peptide. This option can be expressed in Daltons or in ppm.
+The error margin is related to the resolution of the mass spectrometer, that is its ability to distinguish closely spaced peaks. We employ it to set an upper bound on the deviation between a peak and the theoretical mass of the marker peptide. This option can be expressed in Daltons or in ppm.
  -  If the value is smaller than 1, it is assumed to be in Da (Daltons). In this case, recommended values are  0.1 for maldi TOF, and 0.01 for maldi FT.
  -  If the value is larger than 1, it is assumed to be in ppm (parts per million). In this case, recommended values are 50 for maldi TOF, and 5 for maldi FTICR.
 
 ####  --deamidation         
 
-Apply deamidation to peptide markers. Can be used in conjunction with the -l option to specify the list of peptide markers
-                        to process. By default, all markers are processed.
+Apply deamidation to peptide markers. Can be used in conjunction with the -l option to specify the list of peptide markers to process. By default, all markers are processed.
 
 
 #### Output files (-o)
 
-[Required]  This option enables you to specify the name of the main output file, in TSV format. You can include the desired path to the directory where the file should be created. If the specified directory does not exist, it will be created automatically.
+This option enables you to specify the name of the main output file, in TSV format. You can include the desired path to the directory where the file should be created. If the specified directory does not exist, it will be created automatically.
 
 
 ## Selection of organisms, basic usage
