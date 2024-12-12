@@ -3,20 +3,22 @@ PAMPA CRAFT  is for the design of custom peptide tables, that can then be utiliz
 ```
 usage: 
 pampa_craft  [-h] 
-   [--homology | --denovo | --fillin] 
+   [--homology | --allpeptides | --fillin] 
    [-f FASTA | -d DIRECTORY] [-p PEPTIDE_TABLE] [-s SPECTRA PATH] [-l LIMIT] -o OUTPUT 
 ```
 
-The three options —-homology, --denovo, and --fillin represent three distinct approaches for constructing a new peptide table: 
-  - --homology: generates new peptide markers by sequence similarity from an existing set of markers. 
-  - --denovo: constructs new peptide markers de novo by performing in silico tryptic digestion on a collection of protein sequences. 
-  - --fillin: completes an existing peptide table by filling in missing mass values.
+The four options —-homology, --denovo, and --fillin represent four distinct approaches for constructing a new peptide table: 
+* homology: generates new peptide markers by sequence similarity from an existing set of markers. 
+* allpeptides: constructs new peptide markers by performing systematic in silico tryptic digestion on a collection of protein sequences. 
+* fillin: supplements an existing peptide table by filling in missing values: masses, positions, sequences, etc.
+* deamidation
 
-The option -s enables filtering markers based on peaks identified within a set of mass spectra.
+
+Additionnaly, the option -s enables filtering markers based on peaks identified within a set of mass spectra (see [[Mass spectra]] for the accepted formats). This option can be combined with any of the other four options.
 
 The full usage description of each of these options is provided below.
 
-### --homology option
+### Homology 
 
 With this option, the input consists of a set of well-defined marker peptides, and the goal is to search a set of target protein sequences for similar peptides. New peptides are discovered through sequence alignment, allowing up to 10% mismatches between peptides. The algorithm also ensures that the new peptides can undergo tryptic digestion and infers new cleavage sites when necessary. Masses are automatically computed. 
 
@@ -41,34 +43,33 @@ This command uses peptide markers from table_A.tsv, matches them to amino-acid s
 
 #### Peptide table (-p)
 
-[Required] This table contains the list of marker peptides that will be used as models to find new markers in new sequences by homology.
-The format of this table is described in section [Peptide tables](#Peptide-tables). 
+This table contains the list of peptide markers that will be used as models to find new markers in new sequences by homology. The format of this table is described [[Peptide tables]].
 
 
 #### Target sequences (-f, -d and -l)
 
 [Either -f or -d is required. -l is optional]
-The target sequences are the amino-acids sequences in which the new markers are searched. Those sequences can be available either in a (multi-)FASTA file (-f option), or in a directory containing FASTA files (-d option). In both cases, the set of sequences can optionnally be _limited_ to a subset of organisms, molecules or sequence identifiers with -l option.
+The target sequences are the amino-acids sequences in which the new markers are searched. Those sequences can be available either in a (multi-)FASTA file (-f option), or in a directory containing FASTA files (-d option). In both cases, the set of sequences can optionally be _limited_ to a subset of organisms, molecules or sequence identifiers with -l option.
 
 _Option -f :_ The specified file can contain an arbitrary number of FASTA sequences, coming from various organisms. Refer to the [FASTA sequences](#FASTA-sequences) section for details on the syntax used in FASTA headings.
 
 _Option -d:_ The directory can contain an arbitrary number of FASTA files, following the same requirements as with '-f' option.
 Only files with extension _.fa_ or _.fasta_ will be examined. 
 
-_Option -l:_ This option allows to filter the set of FASTA sequences to limit the selection according to the organism (OS=), the taxid (OX=), the gene name (GN=), the sequence identifier (SeqID=). The full description of the syntax is given in section [Limiting search](#Limiting-searches).
+_Option -l:_ This option allows to filter the set of FASTA sequences to limit the selection according to the organism (OS=), the taxid (OX=), the gene name (GN=), the sequence identifier (SeqID=). The full description of the syntax is given in section [[Limiting searches]].
 
 #### Output file (-o)
 
-[Required]This is the name of the new peptide table created by the program, that contains homologous marker peptides. 
+This is the name of the new peptide table created by the program, that contains homologous peptide markers. 
 
-### --denovo option
+### Allpeptides
 
-This option allows to infer all tryptic peptides from a set of FASTA sequences through in silico digestion, allowing for up to one missed cleavage. Masses are then automatically computed using PTM inference (see [PTM description](#PTM-decription)).
+This option allows to infer all tryptic peptides from a set of FASTA sequences through in silico digestion, allowing for up to one missed cleavage. Masses are then automatically computed using PTM inference (see [[PTMs]]).
 
 
 ```
 usage:
-pampa_craft --denovo 
+pampa_craft --allpeptides
    -f FASTA      Fasta file for new species
    -d DIRECTORY  Directory containing Fasta files for new species
    -l LIMIT      Limit file that 
@@ -106,16 +107,16 @@ Peptide mass is computed from the peptide sequence and the PTM description. If n
 
 #### Peptide table (-p)
 
-[Required] Name of the peptide table to complete. 
+Name of the peptide table to complete. 
 
 #### Output file (-o)
 
-[Required] Name of the new table obtained by completion of the input table.  
+Name of the new table obtained by completion of the input table.  
 
 
-### -s and -e options, spectra filtering 
+### Spectra filtering: -s and -e options
 
-This pair of option enables filtering markers based on peaks identified within a set of mass spectra. It can be applied in conjunction with --homology, --denovo, or independently. 
+This pair of option enables filtering markers based on peaks identified within a set of mass spectra. It can be applied in conjunction with --homology, --denovo, --fillin or independently. 
 
 #### Examples
 
