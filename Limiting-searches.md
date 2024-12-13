@@ -1,11 +1,9 @@
 
-[TOC]
+Both PAMPA CLASSIFY and PAMPA CRAFT make it possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a _limit file_ that contains a list of constraints. The limit file is then invoked with option -l (see [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]]).
 
-## General principle, syntax of a limit file
+## General principle and syntax of a limit file
 
-It is possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a _limit file_ that contains a list of constraints.
-
-The creation of a limit file follows  these general guidelines:
+If you want to create a limit file, you should follow these easy  guidelines:
 
 * Create a text file.
 * Each line in the file should comprise one or several of these fields :
@@ -21,7 +19,7 @@ The creation of a limit file follows  these general guidelines:
 
 The limit file can comprise an arbitrary number of lines, with each line representing a distinct constraint. The resulting selection is determined by the union of all these constraints.
 
-In the presence of a taxonomy (as is the case with PAMPA light), the OS and OX fields become applicable to clades at any taxonomic rank (e.g. genus, family, order). In such instances, the constraint will choose all descendants accordingly. 
+In the presence of a taxonomy (as is the case with the pre-computed model --mammals), the OS and OX fields become applicable to clades at any taxonomic rank (e.g. genus, family, order). In such instances, the constraint will choose all descendants accordingly. 
 
 
 ## Examples for peptide tables
