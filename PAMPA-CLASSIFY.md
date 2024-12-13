@@ -1,17 +1,17 @@
-The module PAMPA CLASSIFY is for species identification. It processes a set of MS mass spectra as input and determines the best taxonomic assignment for each spectrum using a curated collection of peptide markers. Users also have the option to provide their own customized set of peptide markers and taxonomies for species. Furthermore, when marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion.
+The module PAMPA CLASSIFY is for **species identification**. It processes a set of MS mass spectra as input and determines the best taxonomic assignment for each spectrum using a curated collection of peptide markers. Users also have the option to provide their own customized set of peptide markers and taxonomies for species. Furthermore, when marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion.
 
-PAMPA is  capable of processing any number of mass spectra in a single run and conducting in-depth exploration of diverse assignment possibilities within the taxonomic space.
+PAMPA CLASSIFY is  capable of processing any number of mass spectra in a single run and conducting in-depth exploration of diverse assignment possibilities within the taxonomic space.
 
 
 
 ## Quick start
 
-In the most basic usage of PAMPA, you only need to know three parameters:
+In its most basic usage, PAMPA CLASSIFY requires four parameters:
 
-*  -s:  path to the spectra files. Authorized formats are cvs, mgd and mzML, 
+*  -s:  path to the spectra files to process. Authorized formats are cvs, mgd and mzML, 
 *  -e:  error margin tolerance for the peaks (in Dalton or ppm),
 * --mammals: use all mammals for the search
-*  -o:  output path (should include the output file name)
+*  -o:  name of the main output file 
 
 The command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1.
 
@@ -20,7 +20,7 @@ python3 pampa_classify.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
 ```
 
 
-## Command-line
+## Full Command-line
 
 ```
 python3 pampa_classify.py 
@@ -118,19 +118,15 @@ _Option -d:_ The directory can contain an arbitrary number of FASTA files, follo
 Only files with extension _.fa_ or _.fasta_ will be examined. 
 
 
-
-
 #### Taxonomy (-t)
 
-[Optional]  The program provides an optional feature to include taxonomic information in species identification. In this scenario, you can either provide a taxonomy file or utilize a pre-defined taxonomy file available in the Taxonomy directory. Instructions for constructing your own taxonomy file are detailed in the  [Taxonomy](#Taxonomy) section.
+The program provides an optional feature to include taxonomic information in species identification. In this scenario, you can either provide a taxonomy file or utilize a pre-defined taxonomy file available in the Taxonomy directory. Instructions for constructing your own taxonomy file are detailed in the  [Taxonomy](#Taxonomy) section.
 
 When this option is invoked, the software will indicate, for each spectrum, the taxonomic resolution of the assignment. This is computed as the largest clade of the taxonomy that is compatible with the prediction.
 
 ## Deamidation
 
-####  --deamidation         
-
-Apply deamidation to peptide markers. This parameter can be used in conjunction with the -l option with the tag __Deamidation_ to specify the list of peptide markers to process. See below ans [[Limiting searches]].  By default, all markers are processed. 
+--deamidation option  allows up to one deamidation to all peptide markers containing at least one asparagine or one glutamine. By default, all markers are processed. This option can be used in conjunction with the -l option with the tag __Deamidation_ to specify the list of peptide markers to process. See below and [[Limiting searches]].  
 
 ## Options to limit peptide markers
 
