@@ -10,7 +10,9 @@ It has three main components:
 
 * a module for species identification from MALDI spectra, compatible with both MALDI-TOF and MALDI-FT-ICR spectra: [[PAMPA CLASSIFY]]
 
-**What PAMPA does not do:**  it does not handle the standard preprocessing and cleaning of MS spectra (calibration, replicates, deisotoping). These steps should be carried out by external scripts.
+**What PAMPA does not do **
+
+It does not handle the standard preprocessing and cleaning of MS spectra (calibration, replicates, deisotoping). These steps should be carried out by external scripts.
 
 ### Table of contents
 
