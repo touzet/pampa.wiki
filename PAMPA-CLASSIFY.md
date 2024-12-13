@@ -8,9 +8,10 @@ PAMPA is  capable of processing any number of mass spectra in a single run and c
 
 In the most basic usage of PAMPA, you only need to know three parameters:
 
-*  -s:  Path to the spectra files. Authorized formats are cvs, mgd and mzML. 
-*  -e:  Error margin tolerance for the peaks (in Dalton or ppm). 
-*  -o:  Output path (should include the output file name)
+*  -s:  path to the spectra files. Authorized formats are cvs, mgd and mzML, 
+*  -e:  error margin tolerance for the peaks (in Dalton or ppm),
+* --mammals: use all mammals for the search
+*  -o:  output path (should include the output file name)
 
 The command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1.
 
@@ -22,48 +23,55 @@ python3 pampa_classify.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
 ## Command-line
 
 ```
-usage: 
- 
- python3 pampa_classify.py 
+python3 pampa_classify.py 
 	[-h]
 	(-s SPECTRA PATH)
 	(-e ERROR MARGIN)
 	(-o OUTPUT FILE)
-	(-p PEPTIDE TABLE... | -f FASTA file | -d FASTA dir)
+	(--mammals | -p PEPTIDE TABLE... | -f FASTA file | -d FASTA dir)
 	[-l LIMIT]
 	[-t TAXONOMY]
 	[-n NEIGHBOURING]
 	[-a]
         [--deamidation]
 
+This script is for species identification.
+
 options:
-  -h, --help        show this help message and exit
+  -h, --help            show this help message and exit
 
-general options:
-  -s SPECTRA        Path to the spectra files. Authorized formats are  cvs, mgd and mzML. csv and mgd files should contain one 
-                    spectrum per file. mzML files can contain several spectra
-  -e ERROR          Maximal error margin tolerance for the observation (in Dalton or ppm). 
-  -o OUTPUT         Output path (should include the output file name)
+Mandatory options:
+  -s SPECTRA            Path to the spectra files (one spectrum per file). Authorized formats: cvs, mgd, mzML.
+  -e ERROR              Error margin tolerance for the observation (in Dalton or ppm). 
+                        Recommended values: 0.02 for MALDI FTICR and 0.1 for MALDI TOF.
+  -o OUTPUT             Output path (should include the output file name)
 
-options for organism and peptide marker selection:
-  -p PEPTIDE_TABLE  Peptide table (TSV file)
-  -f FASTA          Fasta sequences, for in silico digestion
-  -d DIRECTORY      Directory where to find Fasta files
-  -l LIMIT          XXXXLimit the set of peptides or fasta sequences to organisms, molecules or sequence ID specified
-                    in this file (TSV file), optional.
-  -t TAXONOMY       Taxonomy (TSV file), optional.
-  --deamidation.    XXXX
+Selection of organisms, basic usage:
+  --mammals             use pre-computed peptide table and taxonomy for mammals.
 
-options for suboptimal solutions:
-  -n NEIGHBOUR      Provide near-optimal solutions within a specified percentage margin, ranging between 0 and 100.
-                    Default is 100. With -n 100, only optimal solutions are provided.
-  -a                Provide all solutions, and not only suboptimal solutions, within the percentage margin specified
-                    with option -n. 
+Selection of organisms, advanced usage:
+  -p PEPTIDE_TABLE [PEPTIDE_TABLE ...]
+                        Peptide table(s) (TSV file(s))
+  -f FASTA              Fasta sequences
+  -d DIRECTORY          Directory where to find Fasta files.
+  -t TAXONOMY           Taxonomy (TSV file), optional.
 
+Options to limit peptide markers:
+  -l LIMIT              Limit the set of peptides or fasta sequences to organisms, molecules or sequence ID specified in this file (TXT file)
+
+Applying deamidation:
+  --deamidation         Apply deamidation to peptide markers. Can be used in conjunction with the -l option to specify the list of peptide 
+                        markers to process. By default, all markers are processed.
+
+Options for suboptimal solutions:
+  -n NEIGHBOUR          Provide near-optimal solutions within a specified percentage margin, ranging between 0 and 100. Default is 100. 
+                        With -n 100, only optimal solutions are provided.
+  -a                    Provide all solutions within the percentage margin specified with option -n, and not only suboptimal solutions. 
+                        Default is False.
 ```
 
 
-## Required options
+## Mandatory options
 
 #### Mass spectra (-s) 
 
@@ -84,7 +92,7 @@ This option enables you to specify the name of the main output file, in TSV form
 
 ## Selection of organisms, basic usage
 
-[Required] With this option, PAMPA utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for species identification. The markers are accessible through _peptide tables_, which are distributed with the code (see the [Peptide tables](Peptide tables) page), together with the taxonomy (see the [Taxonomy](#Taxonomy) section). Please avoid relocating or altering these files, as it may damage the behaviour of PAMPA.
+With the option --mammals, PAMPA utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for species identification. The markers are accessible through _peptide tables_, which are distributed with the code (see the [Peptide tables](Peptide tables) page), together with the taxonomy (see the [Taxonomy](#Taxonomy) section). Please avoid relocating or altering these files, as it may damage the behaviour of PAMPA.
 
 If you want to use custom peptide tables containing  your own set of peptide markers, or generate markers form genetic sequences, you may use option -p, -t, -f and -d options, which allows for more flexibility. These options are described 
 below.  
