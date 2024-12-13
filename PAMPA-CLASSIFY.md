@@ -106,7 +106,7 @@ This option allows you to employ your own set of peptide markers. This set shoul
 Note that you can specify multiple peptide tables by using the -p option repeatedly.  
 
 
-#### Running the program without peptide tables (-f and -d)
+#### Running the program without peptide tables: -f and -d
 
 When no peptide markers are available, it is possible to provide FASTA sequences for the representative species instead. These sequences will undergo in silico digestion to identify all tryptic peptides, allowing for up to one missed cleavage. Masses are then automatically computed. 
 
@@ -128,14 +128,11 @@ When this option is invoked, the software will indicate, for each spectrum, the 
 
 --deamidation option  allows up to one deamidation to all peptide markers containing at least one asparagine or one glutamine. By default, all markers are processed. This option can be used in conjunction with the -l option with the tag __Deamidation_ to specify the list of peptide markers to process. See below and [[Limiting searches]].  
 
-## Options to limit peptide markers
-
-#### <a id="limit"></a> Limiting search (-l)
-
-[Optional] It is possible to filter the marker peptides to consider to limit the search according to various criteria such as organism (OS=), taxid (OX=), gene name (GN=), sequence identifier (SeqID=), or PTMs (PTM=), etc.  For that, you can use the '-l' option together with a _limit file_ . The full description of the syntax is given in section [[Limiting searches]]. 
+## Options to limit peptide markers (-l)
+It is possible to filter the marker peptides to consider to limit the search according to various criteria such as organism (OS=), taxid (OX=), gene name (GN=), sequence identifier (SeqID=), or PTMs (PTM=), etc.  For that, you can use the '-l' option together with a _limit file_ . The full description of the syntax is given in section [[Limiting searches]]. 
 
 
-## Options for suboptimal solutions
+## Options for suboptimal solutions (-n and -a)
 
 By default, PAMPA identifies the species with the lower P-value. 
 The -n option allows to obtain also near-optimal solutions. For that, you can set the suboptimality 
