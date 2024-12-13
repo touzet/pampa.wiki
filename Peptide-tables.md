@@ -1,12 +1,19 @@
-## Definition
+In PAMPA, peptide markers are organized within _peptide tables_, which can serve to collect, store, and exchange data. peptide markers.  
+Peptide markers are described by either their sequence or mass, or both, and coupled with taxonomic information. It can also contain additional metadata that eases readability and traceability: taxonomic rank (species, genus, family,...), taxonomic identifiers, description of post-translational modifications applied to the peptide, marker name, peptide mass, gene name (e.g., COL1A1), position of the peptide within the helical region (following the nomenclature of Brown et al. 2021), sequence identifier(s) of the protein sequence from which the peptide is derived when necessary, start and end positions of the peptide within the protein sequence, status of the peptide (genetics, MS, MS/MS) and any additional comments about the marker. 
 
-Peptide markers are organized within peptide tables, which are TSV files where each column corresponds to a field. Fourteen fields are recognized by the program.
+
+
+## Definition and construction 
+
+A peptide table is a TSV file where the first row of the file contain column headings, each other row corresponds to a peptide and each column to a field. 
+
+Fourteen fields are recognized by PAMPA.
 
 * Rank: Taxonomic rank
 * Taxid: Taxonomic identifier
 * Taxon name: Scientific name
 * Sequence: Marker peptide sequence
-* PTM: Description of post-translational modifications (PTMs) applied to the marker peptide (see [PTM description](https://github.com/touzet/pampa/blob/main/README.md#PTM-description) section).
+* PTM: Description of post-translational modifications (PTMs) applied to the marker peptide (see [[PTMs]]). 
 * Marker: Marker name
 * Mass: Peptide mass
 * Gene: Gene name, e.g., COL1A1
@@ -15,9 +22,9 @@ Peptide markers are organized within peptide tables, which are TSV files where e
 * SeqId: Sequence identifier(s) of the protein sequence from which the marker peptide is derived
 * Begin: Start position of the peptide marker within the protein sequence
 * End: End position of the peptide marker within the protein sequence
+* Status: 
 * Comment: Additional comments about the marker
 
-The first row of the file should contain column headings.
 Most of these fields are optional and are here for reference and traceability. Only the following information is mandatory:
 
 * You must provide either a TaxID or a taxon name for the peptide marker. 
@@ -34,4 +41,4 @@ There are several ways to obtain peptide tables.
 
 * You can manually create peptide table files using any spreadsheet software and opting for the TSV export format. 
 
-* [PAMPA CRAFT](https://github.com/touzet/pampa/blob/main/README.md#PAMPA-CRAFT) offers automated or semi-automated methods for generating peptide tables.
+* [[PAMPA CRAFT]] offers automated or semi-automated methods for generating or supplementing peptide tables.
