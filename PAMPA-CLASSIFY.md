@@ -1,4 +1,4 @@
-PAMPA CLASSIFY provides essential tools for species identification. It processes a set of mass spectra as input and determines the best taxonomic assignment for each spectrum using a curated collection of peptide markers. Users also have the option to provide their own customized set of peptide markers and taxonomies for species. Furthermore, when marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion.
+The module PAMPA CLASSIFY is for species identification. It processes a set of MS mass spectra as input and determines the best taxonomic assignment for each spectrum using a curated collection of peptide markers. Users also have the option to provide their own customized set of peptide markers and taxonomies for species. Furthermore, when marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion.
 
 PAMPA is  capable of processing any number of mass spectra in a single run and conducting in-depth exploration of diverse assignment possibilities within the taxonomic space.
 
@@ -6,7 +6,7 @@ PAMPA is  capable of processing any number of mass spectra in a single run and c
 
 ## Quick start
 
-In its most basic usage, you only need to know three parameters:
+In the most basic usage of PAMPA, you only need to know three parameters:
 
 *  -s:  Path to the spectra files. Authorized formats are cvs, mgd and mzML. 
 *  -e:  Error margin tolerance for the peaks (in Dalton or ppm). 
@@ -17,8 +17,6 @@ The command below executes the program on all mass spectra within the 'SpectraFo
 ```
 python3 pampa_classify.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
 ```
-
-
 
 
 ## Command-line
@@ -69,7 +67,7 @@ options for suboptimal solutions:
 
 #### Mass spectra (-s) 
 
-The program processes a batch of mass spectra simultaneously. All mass spectra files are contained within the same folder, with one of the following extensions: .csv or .txt (in CSV format), .mgf (in MGF format), or .mzML (in mzML format). Any other files present will be disregarded. 
+The program processes a batch of mass spectra simultaneously. All mass spectra files are contained within the same folder, with one of the following extensions: .csv or .txt (in CSV format), .mgf (in MGF format), or .mzML (in mzML format). Any other files present will be disregarded. See [[Mass spectra]] for more information about the format and the requirements.
 
  
 #### Error margin tolerance (-e)
@@ -77,10 +75,6 @@ The program processes a batch of mass spectra simultaneously. All mass spectra f
 The error margin is related to the resolution of the mass spectrometer, that is its ability to distinguish closely spaced peaks. We employ it to set an upper bound on the deviation between a peak and the theoretical mass of the marker peptide. This option can be expressed in Daltons or in ppm.
  -  If the value is smaller than 1, it is assumed to be in Da (Daltons). In this case, recommended values are  0.1 for maldi TOF, and 0.01 for maldi FT.
  -  If the value is larger than 1, it is assumed to be in ppm (parts per million). In this case, recommended values are 50 for maldi TOF, and 5 for maldi FTICR.
-
-####  --deamidation         
-
-Apply deamidation to peptide markers. Can be used in conjunction with the -l option to specify the list of peptide markers to process. By default, all markers are processed.
 
 
 #### Output files (-o)
@@ -115,24 +109,31 @@ _Option -f :_ The specified file can contain an arbitrary number of FASTA sequen
 _Option -d:_ The directory can contain an arbitrary number of FASTA files, following the same requirements as with '-f' option.
 Only files with extension _.fa_ or _.fasta_ will be examined. 
 
+
+
+
 #### Taxonomy (-t)
 
 [Optional]  The program provides an optional feature to include taxonomic information in species identification. In this scenario, you can either provide a taxonomy file or utilize a pre-defined taxonomy file available in the Taxonomy directory. Instructions for constructing your own taxonomy file are detailed in the  [Taxonomy](#Taxonomy) section.
 
 When this option is invoked, the software will indicate, for each spectrum, the taxonomic resolution of the assignment. This is computed as the largest clade of the taxonomy that is compatible with the prediction.
 
- 
+## Deamidation
+
+####  --deamidation         
+
+Apply deamidation to peptide markers. This parameter can be used in conjunction with the -l option with the tag __Deamidation_ to specify the list of peptide markers to process. See below ans [[Limiting searches]].  By default, all markers are processed. 
 
 ## Options to limit peptide markers
 
 #### <a id="limit"></a> Limiting search (-l)
 
-[Optional] It is possible to filter the marker peptides to consider to limit the search according to various criteria such as organism (OS=), taxid (OX=), gene name (GN=), sequence identifier (SeqID=), or PTMs (PTM=), etc.  For that, you can use the '-l' option together with a _limit file_ . The full description of the syntax is given in section [[Limiting search][ ]]. 
+[Optional] It is possible to filter the marker peptides to consider to limit the search according to various criteria such as organism (OS=), taxid (OX=), gene name (GN=), sequence identifier (SeqID=), or PTMs (PTM=), etc.  For that, you can use the '-l' option together with a _limit file_ . The full description of the syntax is given in section [[Limiting searches]]. 
 
 
 ## Options for suboptimal solutions
 
-[Optional]  By default, PAMPA identifies the species with the lower P-value. 
+By default, PAMPA identifies the species with the lower P-value. 
 The -n option allows to obtain also near-optimal solutions. For that, you can set the suboptimality 
 range as a percentage from 0 to 100, with the default being 100 
 (corresponding to solutions with the highest number of marker peptides). 
@@ -141,7 +142,7 @@ For example, if the optimal solution has 11 marker peptides, '-n 80' will provid
 The '-a' option is linked to the '-n' option and modifies its behavior. When the '-n' option is used alone, it generates only near-optimal solutions that are not included in any other solution. However, when used together with '-n,' the '-a' option makes the program compute all solutions, even those that are included in other solutions.  
 
 
-## Output files
+## Description of output files
 
 For each spectrum, the output file will give the best assignment, based on the best P-value.  It contains the following information:
 - Peaks from the spectrum that match the marker peptides,
@@ -155,6 +156,8 @@ Two other accompanying files are automatically created, in the same directory.
 
 - detail_&lt;outputfile&gt; (TSV file): this file contains the detail of the assignment: which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
 - report_&lt;outputfile&gt; (TXT file): this file contains a report on the run's inputs (number of mass spectra, number of species tested,  parameters...)
+
+
 
 
 
