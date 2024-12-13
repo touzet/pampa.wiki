@@ -15,8 +15,12 @@ It has three main components:
 ### Table of contents
 
 * [[Peptide tables]]
+* [[PAMPA CLASSIFY]]
+* [[PAMPA CRAFT]]
 * [[FASTA sequences]]
 * [[PTMs]]
 * [[Mass spectra]]
+* [[Taxonomy]]
+* [[Limiting searches]]
 
-We recommend starting by reviewing the general formats and definitions introduced in the [[peptide tables]] page, as they cover fundamental concepts shared across both scripts.  Afterwards, you may refer to the comprehensive documentation of  [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]] for more in-depth details.
+We recommend starting by reviewing the general format and definition of [[peptide tables]], as it covers fundamental concepts shared across both scripts.  Afterwards, you may refer to the comprehensive documentation of  [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]] for more in-depth details.
