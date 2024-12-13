@@ -1,5 +1,8 @@
-In PAMPA, peptide markers are organized within _peptide tables_, which can serve to collect, store, and exchange data. 
-These table enable to store the essential information about a peptide marker as well as additional metadata that eases readability and traceability: sequence, mass, taxonomic information, taxonomic rank, taxonomic identifier, post-translational modifications, marker name, gene name (e.g., COL1A1), position of the peptide within the helical region (following the nomenclature of Brown et al. 2021), sequence identifier(s) of the protein sequence from which the peptide is derived when necessary, start and end positions of the peptide within the protein sequence, status of the peptide (genetics, MS, MS/MS) and any free comments about the marker. 
+In PAMPA, peptide markers are organized into _peptide tables_ that are
+information-rich structures designed for collecting, storing, and exchanging data.
+These tables compile key details for each peptide marker, along with
+supplementary metadata that enhances traceability and contextual
+understanding. They include sequence, mass, PTMs, genetic context, analytical status, and more.
 
 
 
@@ -22,16 +25,16 @@ Fourteen fields are recognized by PAMPA.
 * SeqId: Sequence identifier(s) of the protein sequence from which the marker peptide is derived
 * Begin: Start position of the peptide marker within the protein sequence
 * End: End position of the peptide marker within the protein sequence
-* Status: Genetic, MS, MS/MS, for example
+* Status: Information on the peptide’s validation method (e.g., genetic analysis, MS, or MS/MS)
 * Comment: Additional comments about the marker
 
 Not all fields need to be initialized; you can select the relevant ones based on the context. You also have the option to include additional fields (i.e., extra columns) for your own purposes. These fields will be disregarded by PAMPA.
 
 ## Where to find peptide tables, how to generate them ? 
 
-There are several ways to obtain peptide tables.
+Peptide tables are designed to be in an open format, allowing anyone to create and modify them. In practice, there are several methods for obtaining peptide tables.
 
-*  Several pre-defined tables are included with the PAMPA code, accessible in the Peptide_tables directory. Please avoid relocating or altering these files, as they are utilized by option --mammals. 
+*  Several pre-defined tables are included with the PAMPA code, accessible in the Peptide_tables directory. You can use them, copy them and modify them. Please avoid relocating or altering the original files, as they are utilized by option --mammals. 
 
 * You can manually create peptide table files using any spreadsheet software and opting for the TSV export format. 
 
