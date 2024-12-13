@@ -1,4 +1,4 @@
-PAMPA CRAFT  is for the design of custom peptide tables, that can then be utilized by [[PAMPA CLASSIFY]].
+The module PAMPA CRAFT  is for the design of custom peptide tables, that can then be utilized by [[PAMPA CLASSIFY]].
 
 It offers four distinct approaches for constructing a new peptide table: 
 * homology: generates new peptide markers by sequence similarity from an existing set of markers. 
@@ -12,7 +12,6 @@ Additionnaly, the option -s enables filtering markers based on peaks identified 
 ### Usage
 
 ```
-usage: 
 pampa_craft  [-h] 
    [--homology | --allpeptides | --fillin | --deamidation] 
    [-f FASTA | -d DIRECTORY] [-p PEPTIDE_TABLE] [-s SPECTRA PATH] [-l LIMIT] -o OUTPUT 
@@ -20,13 +19,12 @@ pampa_craft  [-h]
 
 The description of each of these options is provided below.
 
-### Homology 
+## Homology 
 
 With this option, the input consists of a set of well-defined peptide markers, and the goal is to search a set of target protein sequences for similar peptides. New peptides are discovered through sequence alignment, allowing up to 10% mismatches between peptides. The algorithm also ensures that the new peptides can undergo tryptic digestion and infers new cleavage sites when necessary. Masses are automatically computed. 
 
 ```
- usage:
- python3 pampa_craft --homology
+python3 pampa_craft --homology
    -p PEPTIDE_TABLE [PEPTIDE_TABLE]
    Peptide table(s) that contain model peptide markers
    -f FASTA      Fasta file for new species
@@ -64,7 +62,7 @@ _Option -l:_ This option allows to filter the set of FASTA sequences to limit th
 
 This is the name of the new peptide table created by the program, that contains homologous peptide markers. 
 
-### Allpeptides
+## Allpeptides
 
 This option allows to infer all tryptic peptides from a set of FASTA sequences through in silico digestion, allowing for up to one missed cleavage. Masses are then automatically computed using PTM inference (see [[PTMs]]).
 
@@ -92,23 +90,17 @@ _Option -l:_ This option allows to filter the set of FASTA sequences to limit th
 
 #### Output file (-o)
 
-[Required] This is the name of the new table containing tryptic peptides created by the program. 
+This is the name of the new table containing tryptic peptides created by the program. 
 
-### --fillin option
+## --fillin option
 
 This option allows to fill in missing fields in a peptide table. It is of particular interest, for instance, in supplementing a manually created peptide table from partial data available in the literature.
 
 It can automatically compute masses for peptides that lack  this information.  Peptide mass is computed from the peptide sequence and the PTM description. If no PTM description is provided, PTMs are determined automatically based on the rules outlined in the [[PTMs]] page. 
 
-If FASTA sequences are provided, it can calculate peptide positions or, conversely, deduce the sequence of a peptide marker from its position in the sequence. 
-
-If only the mass is available, it will search for all tryptic peptides whose mass is compatible.
-
-
-
+If FASTA sequences are provided, it can calculate peptide positions or, conversely, deduce the sequence of a peptide marker from its position in the sequence. If only the mass is available, it will search for all tryptic peptides whose mass is compatible.
 
 ```
- usage:
  python3 pampa_craft --fillin 
    -p PEPTIDE_TABLE Peptide table to supplement
    -o OUTPUT        Path to the output file (new peptide table)
