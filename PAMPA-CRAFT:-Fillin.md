@@ -10,10 +10,13 @@ Lastly, it can also check wether a given
 
 ```
  python3 pampa_craft --fillin 
-   -p PEPTIDE_TABLE Peptide table to supplement
-   
+   -p PEPTIDE_TABLE Peptide table for which missing information should be completed
+   -f FASTA         Fasta file for supplementary sequences
+   -d DIRECTORY     Directory containing Fasta files for supplementary sequences
+   -l LIMIT         Limit file to specify constraints on the set of sequences
+   -t TAXONOMY      Taxonomy (TSV file)    
    -o OUTPUT        Path to the output file (new peptide table)
-   -e ERROR.        Error margin tolerance (needed for
+   -e ERROR         Error margin tolerance (needed for
 ```
 
 #### Peptide table (-p)
@@ -24,14 +27,27 @@ Name of the peptide table to complete. PAMPA CRAFT will attempt to fill in all b
 
 Name of the new table obtained by completion of the input table.  
 
+
+
 #### Error margin tolerance (-e)
 
 This option is used when peptide sequences are guessed from their observed mass. 
 
-### Examples
+### Example 1 : Identifying peptide markers in row sequences based on their positions within the helical region.
+ 
+1. Create a FASTA file containing the COL1A2 sequences for _Mus musculus_,  _Rattus norvegicus_ and _Rattus rattus_: murine.fasta
 
-#### Example 1: finding peptide markers by their positions
 
-| Family | TaxID | Species | Marker | Sequence | Mass | PTM | Hel | Length | Gene | SeqID |
-|--------|-------|---------|--------|----------|------|-----|-----|--------|------|-------|
-|        |.      |.        | P2.    |.         |      |.    | 433 | 18.    |COL1A2|.      |
+2. Create a peptide table with the following headers, and one raw to describe the P2 marker: P2_peptide_table.tsv
+
+| Species | Marker | Sequence | Mass | PTM | Hel | Length | Gene |
+|---------|--------|----------|------|-----|-----|--------|------|
+|         |   P2   |          |      |     | 292 |   18   |COL1A2|
+
+3. Type the following command.
+
+```
+python3 pampa_craft.py --fillin -p peptide_table_P2.tsv -f murine.fasta -o output_P2.tsv 
+```
+
+See the result file output_P2.tsv
