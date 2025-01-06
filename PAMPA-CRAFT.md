@@ -1,13 +1,14 @@
 The module PAMPA CRAFT  is for the design of custom peptide tables, that can then be utilized by [[PAMPA CLASSIFY]].
 
-It offers four distinct approaches for constructing a new peptide table or enriching an existing peptide table: 
+It offers five distinct approaches for constructing a new peptide table or enriching an existing peptide table: 
 * allpeptides: constructs new peptide markers by performing systematic in silico tryptic digestion on a collection of protein sequences. 
-* deamidation: 
+* deamidation: add deamidation modifications to an existing peptide table.
 * fillin: supplements an existing peptide table by filling in missing values: masses, positions, sequences, digestion, etc.
 * homology: generates new peptide markers by sequence similarity from an existing set of markers. 
+* selection: filters markers based on peaks identified within a set of MS spectra.
 
-Additionnaly, the option -s enables filtering markers based on peaks identified within a set of mass spectra (see [[Mass spectra]] for the accepted formats). This option can be combined with any of the other four options.
-
+The selection module can be used alone or combined with any of the four other modules.
+For example, <selection> used in conjunction with <allpeptides> will cause the program to generate all tryptic peptides, computes their masses, and then selecting only peptides whose theoretical mass matches peaks from the set of spectra. Similarly, <selection> used in conjunction with <deamidation> will systematically  apply one deamidation to any peptide and then slecting those whose mass is visible in the set of spectra.
 
 ### Usage
 
