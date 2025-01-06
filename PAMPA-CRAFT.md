@@ -14,11 +14,13 @@ This module takes as input a peptide table, and adds deamidation modifications.
 
 This module allows to supplement an existing peptide table by filling in missing values. This option allows to compute theoretical masses of peptides, add PTMs, find the position of a peptide within a protein sequence, compute the positions within the helical region, find plausible peptides from their mass, verify wether a peptide is enzymatically digested. 
 
+See [[PAMPA CRAFT: Fillin]]
+
 ### homology
 
 This module takes as input a set of amino acid sequences (typically COL1A1 and COL1A2) along with a peptide table containing known markers from related species. It generates new peptide markers based on sequence similarity. It also verifies whether the newly generated markers are enzymatically digested.
 
-[More information](PAMPA CRAFT: homology)
+See [[PAMPA CRAFT: Homology]]
 
 ### selection
 
@@ -82,35 +84,7 @@ python3 pampa_craft.py --allpeptides -s SPECTRA_DIR -e 0.1 -f sequences.fasta -o
 This command generates all tryptic peptides from the sequences of sequences.fasta, computes the theoretical masses, and
 select tryptic peptides that are present in at least half of the mass spectra present in SPECTRA_DIR. The chosen peptides are then compiled into a new table, output_table.tsv.
 
-## --fillin option
 
-This option allows to fill in missing fields in a peptide table. It is of particular interest, for instance, in supplementing a manually created peptide table from partial data available in the literature or to identify markers characterized by their location in the amino-acids sequence.
-
-It can automatically compute masses for peptides that lack  this information.  Peptide mass is computed from the peptide sequence and the PTM description. If no PTM description is provided, PTMs are determined automatically based on the rules outlined in the [[PTMs]] page. 
-
-If FASTA sequences are provided, it can calculate peptide positions or, conversely, deduce the sequence of a peptide marker from its position in the sequence. If only the mass is available, it will search for all tryptic peptides whose mass is compatible.
-
-Lastly, it can also check wether a given 
-
-```
- python3 pampa_craft --fillin 
-   -p PEPTIDE_TABLE Peptide table to supplement
-
-   -o OUTPUT        Path to the output file (new peptide table)
-   -e ERROR.        Error margin tolerance (needed for
-```
-
-#### Peptide table (-p)
-
-Name of the peptide table to complete. 
-
-#### Output file (-o)
-
-Name of the new table obtained by completion of the input table.  
-
-#### Error margin tolerance (-e)
-
-This option is used when sequence 
 
 ### Spectra filtering: -s and -e options
 
