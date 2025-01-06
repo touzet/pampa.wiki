@@ -8,7 +8,7 @@ It offers five distinct approaches for constructing a new peptide table or enric
 * selection: filters markers based on peaks identified within a set of MS spectra.
 
 The selection module can be used alone or combined with any of the four other modules.
-For example, <selection> used in conjunction with <allpeptides> will cause the program to generate all tryptic peptides, computes their masses, and then selecting only peptides whose theoretical mass matches peaks from the set of spectra. Similarly, <selection> used in conjunction with <deamidation> will systematically  apply one deamidation to any peptide and then slecting those whose mass is visible in the set of spectra.
+For example, _selection_ used in conjunction with _allpeptides_ will cause the program to generate all tryptic peptides, computes their masses, and then selecting only peptides whose theoretical mass matches peaks from the set of spectra. Similarly, _selection_ used in conjunction with _deamidation_ will systematically  apply one deamidation to any legit peptide and then select those whose mass is visible in the set of spectra.
 
 ### Usage
 
