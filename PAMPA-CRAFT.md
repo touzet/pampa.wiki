@@ -18,6 +18,8 @@ This module allows to supplement an existing peptide table by filling in missing
 
 This module takes as input a set of amino acid sequences (typically COL1A1 and COL1A2) along with a peptide table containing known markers from related species. It generates new peptide markers based on sequence similarity. It also verifies whether the newly generated markers are enzymatically digested.
 
+[More information](PAMPA CRAFT: homology)
+
 ### selection
 
 This module takes as input a peptide table and a collection of MS spectra from the same species. It selects peptide markers from the table that correspond to peaks in the spectra.
