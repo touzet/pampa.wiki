@@ -30,3 +30,8 @@ This option is used when peptide sequences are guessed from their observed mass.
 
 ### Examples
 
+#### Example 1: finding peptide markers by their positions
+
+| Family | TaxID | Species | Marker | Sequence | Mass | PTM | Hel | Length | Gene | SeqID |
+|--------|-------|---------|--------|----------|------|-----|-----|--------|------|-------|
+|        |.      |.        | P2.    |.         |      |.    | 433 | 18.    |COL1A2|.      |
