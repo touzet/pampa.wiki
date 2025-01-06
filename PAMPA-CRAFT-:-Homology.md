@@ -20,13 +20,13 @@ This command uses peptide markers from table_A.tsv, matches them to amino-acid s
 
 #### Peptide table (-p)
 
-This table contains the list of peptide markers that will be used as models to find new markers in new sequences by homology. The format of this table is described [[Peptide tables]].
+This table contains the list of peptide markers that will be used as models to find new markers in new sequences by homology. The format of this table is described in [[Peptide tables]].
 
 
 #### Target sequences (-f, -d and -l)
 
 [Either -f or -d is required. -l is optional]
-The target sequences are the amino-acids sequences in which the new markers are searched. Those sequences can be available either in a (multi-)FASTA file (-f option), or in a directory containing FASTA files (-d option). In both cases, the set of sequences can optionally be _limited_ to a subset of organisms, molecules or sequence identifiers with -l option.
+The target sequences are the amino-acids sequences in which the new markers are searched. Those sequences can be available either in a (multi-)FASTA file (-f option), or in a directory containing FASTA files (-d option). In both cases, the set of sequences can optionally be _limited_ to a subset of organisms, molecules or sequence identifiers with -l option. 
 
 _Option -f :_ The specified file can contain an arbitrary number of FASTA sequences, coming from various organisms. Refer to the [FASTA sequences](#FASTA-sequences) section for details on the syntax used in FASTA headings.
 
