@@ -10,7 +10,7 @@ understanding. They include sequence, mass, PTMs, genetic context, analytical st
 
 A peptide table is a TSV (Tab-Separated Value) file where the first row of the file contain column headings, each other row corresponds to a peptide and each column to a field. Such type of file can be created and visualized by any spreadsheet software (such as Excel, Google Sheets, LibreOffice, Numbers). 
 
-Fourteen fields are recognized by PAMPA.
+Sixteen fields are recognized by PAMPA.
 
 * Rank: Taxonomic rank
 * Taxid: Taxonomic identifier
@@ -25,6 +25,7 @@ Fourteen fields are recognized by PAMPA.
 * SeqId: Sequence identifier(s) of the protein sequence from which the marker peptide is derived
 * Begin: Start position of the peptide marker within the protein sequence
 * End: End position of the peptide marker within the protein sequence
+* Digestion (yes/no): the peptide is a tryptic peptide. 
 * Status: Information on the peptide’s validation method (e.g., genetic analysis, MS, or MS/MS)
 * Comment: Additional comments about the marker
 
