@@ -1,10 +1,10 @@
 The module PAMPA CRAFT  is for the design of custom peptide tables, that can then be utilized by [[PAMPA CLASSIFY]].
 
-It offers four distinct approaches for constructing a new peptide table: 
-* homology: generates new peptide markers by sequence similarity from an existing set of markers. 
+It offers four distinct approaches for constructing a new peptide table or enriching an existing peptide table: 
 * allpeptides: constructs new peptide markers by performing systematic in silico tryptic digestion on a collection of protein sequences. 
-* fillin: supplements an existing peptide table by filling in missing values: masses, positions, sequences, etc.
-* deamidation
+* deamidation: 
+* fillin: supplements an existing peptide table by filling in missing values: masses, positions, sequences, digestion, etc.
+* homology: generates new peptide markers by sequence similarity from an existing set of markers. 
 
 Additionnaly, the option -s enables filtering markers based on peaks identified within a set of mass spectra (see [[Mass spectra]] for the accepted formats). This option can be combined with any of the other four options.
 
@@ -14,7 +14,7 @@ Additionnaly, the option -s enables filtering markers based on peaks identified 
 ```
 pampa_craft  [-h] 
    [--homology | --allpeptides | --fillin | --deamidation] 
-   [-f FASTA | -d DIRECTORY] [-p PEPTIDE_TABLE] [-s SPECTRA PATH] [-l LIMIT] -o OUTPUT 
+   [-f FASTA | -d DIRECTORY] [-p PEPTIDE_TABLE] [-s SPECTRA PATH] [-t TAXONOMY] [-l LIMIT] -o OUTPUT 
 ```
 
 The description of each of these options is provided below.
@@ -73,7 +73,9 @@ usage:
 pampa_craft --allpeptides
    -f FASTA      Fasta file for new species
    -d DIRECTORY  Directory containing Fasta files for new species
-   -l LIMIT      Limit file that 
+   -l LIMIT      Limit file that allows to select a subset of Fasta sequences (tokens OS, OX, and GN)
+   -s SPECTRA    Path to the MS spectra used to filter out tryptic markers according to the presence or absence of matheir mass 
+   -e ERROR      Error margin tolerance for finding matching peaks (should be used in conjunction with -s)
    -o OUTPUT     Path to the output file (new peptide table)
 ```
 
@@ -88,23 +90,38 @@ Only files with extension _.fa_ or _.fasta_ will be examined.
 
 _Option -l:_ This option allows to filter the set of FASTA sequences to limit the selection according to the organism (OS=), the taxid (OX=), the gene name (GN=), the sequence identifier (SeqID=). The full description of the syntax is given in section [Limiting searches](#Limiting-searches).
 
+
+
 #### Output file (-o)
 
 This is the name of the new table containing tryptic peptides created by the program. 
 
+
+#### Examples
+
+```
+python3 pampa_craft.py --allpeptides -s SPECTRA_DIR -e 0.1 -f sequences.fasta -o outpute_table.tsv
+```
+
+This command generates all tryptic peptides from the sequences of sequences.fasta, computes the theoretical masses, and
+select tryptic peptides that are present in at least half of the mass spectra present in SPECTRA_DIR. The chosen peptides are then compiled into a new table, output_table.tsv.
+
 ## --fillin option
 
-This option allows to fill in missing fields in a peptide table. It is of particular interest, for instance, in supplementing a manually created peptide table from partial data available in the literature.
+This option allows to fill in missing fields in a peptide table. It is of particular interest, for instance, in supplementing a manually created peptide table from partial data available in the literature or to identify markers characterized by their location in the amino-acids sequence.
 
 It can automatically compute masses for peptides that lack  this information.  Peptide mass is computed from the peptide sequence and the PTM description. If no PTM description is provided, PTMs are determined automatically based on the rules outlined in the [[PTMs]] page. 
 
 If FASTA sequences are provided, it can calculate peptide positions or, conversely, deduce the sequence of a peptide marker from its position in the sequence. If only the mass is available, it will search for all tryptic peptides whose mass is compatible.
 
+Lastly, it can also check wether a given 
+
 ```
  python3 pampa_craft --fillin 
    -p PEPTIDE_TABLE Peptide table to supplement
+
    -o OUTPUT        Path to the output file (new peptide table)
-   -e ERROR.        Error margin tolerance
+   -e ERROR.        Error margin tolerance (needed for
 ```
 
 #### Peptide table (-p)
@@ -117,18 +134,13 @@ Name of the new table obtained by completion of the input table.
 
 #### Error margin tolerance (-e)
 
+This option is used when sequence 
+
 ### Spectra filtering: -s and -e options
 
 This pair of option enables filtering markers based on peaks identified within a set of mass spectra. It can be applied in conjunction with --homology, --allpeptides, --fillin or independently. 
 
-#### Examples
 
-```
-python3 pampa_craft.py --denovo -s SPECTRA_DIR -e 0.1 -f sequences.fasta -o new_table.tsv
-```
-
-This command generates all tryptic peptides from the sequences of sequences.fasta, computes the theoretical masses, and
-select tryptic peptides that are present in at least half of the mass spectra present in SPECTRA_DIR. The chosen peptides are then compiled into a new table, new_table.tsv.
 
 ```
 python3 pampa_craft.py --fillin -p table_A -s SPECTRA_DIR   -e 0.1 -o new_table.tsv
