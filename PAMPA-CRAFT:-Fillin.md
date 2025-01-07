@@ -40,8 +40,8 @@ This option is used when peptide sequences are guessed from their observed mass.
 
 2. Create a peptide table with the following headers, and one raw to describe the P2 marker: P2_peptide_table.tsv
 
-| Taxon | Marker | Sequence | Mass | PTM | Hel | Length | Gene |
-|-------|--------|----------|------|-----|-----|--------|------|
+| Taxon | Marker | Sequence | Mass | PTM | Hel | Length | Gene | Digested|
+|-------|--------|----------|------|-----|-----|--------|------|---------|
 |       |   P2   |          |      |     | 292 |   18   |COL1A2|
 
 3. Type the command.
@@ -50,10 +50,12 @@ This option is used when peptide sequences are guessed from their observed mass.
 python3 pampa_craft.py --fillin -p peptide_table_P2.tsv -f murine.fasta -o output_P2.tsv 
 ```
 
-| Taxon | Marker | Sequence | Mass | PTM | Hel | Length	| Gene |
-|-------|--------|----------|------|-----|-----|--------|------|
-|Rattus rattus|	P2	|GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H|	292|	18|	COL1A2|
-|Rattus norvegicus|	P2|	GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H	|292|	18|	COL1A2|
-|Mus musculus|	P2	| GSPGEAGSAGPAGPPGLR|	1566.75067512066|	2H|	292|	18|	COL1A2|
+| Taxon | Marker | Sequence | Mass | PTM | Hel | Length	| Gene | Digested |
+|-------|--------|----------|------|-----|-----|--------|------|----------|
+|Rattus rattus|	P2	|GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H|	292|	18|	COL1A2| Yes |
+|Rattus norvegicus|	P2|	GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H	|292|	18|	COL1A2| Yes |
+|Mus musculus|	P2	| GSPGEAGSAGPAGPPGLR|	1566.75067512066|	2H|	292|	18|	COL1A2| Yes |
 
 See the result file output_P2.tsv
+
+
