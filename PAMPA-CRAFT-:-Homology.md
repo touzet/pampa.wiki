@@ -1,5 +1,7 @@
 With this option, the input consists of a set of well-defined peptide markers, and the goal is to search a set of target protein sequences for similar peptides. New peptides are discovered through sequence alignment, allowing up to 10% mismatches between peptides. The algorithm also ensures that the new peptides can undergo tryptic digestion and infers new cleavage sites when necessary. Masses are automatically computed. 
 
+
+### Usage
 ```
 python3 pampa_craft --homology
    -p PEPTIDE_TABLE [PEPTIDE_TABLE]
@@ -39,4 +41,31 @@ _Option -l:_ This option allows to filter the set of FASTA sequences to limit th
 
 This is the name of the new peptide table created by the program, that contains homologous peptide markers. 
 
+### Example : finding peptide markers for __Lutra lutra__ from the peptides of __Meles meles__
 
+1. Create a Fasta file containing COL1A1 and COL1A2 sequences for __Lutra lutra__
+
+Download the file:
+
+2. Create a peptide table for the markers of __Meles meles__. 
+
+|Taxon |	Sequence | PTM	|Marker |	Gene |
+|--------|---------------|------|-------|---------|
+Meles meles |	GLPGEFGLPGPAGPR	|2H|COL1A2-484/B	|COL1A2
+Meles meles |	GLPGVSGSVGEPGPLGIAGPPGAR |3H|	COL1A2-793/D |	COL1A2
+Meles meles|	GLTGPIGPPGPAGAPGDKGEAGPSGPAGPTGAR|2H|	COL1A1-586/F|	COL1A1
+Meles meles|	GLTGPIGPPGPAGAPGDKGEAGPSGPAGPTGAR|3H|	COL1A1-586/F|	COL1A1
+Meles meles|	GPNGEAGSTGPSGPPGLR|2H|	COL1A2-292/P2|	COL1A2
+Meles meles|	GPPGESGAAGPSGPIGSR|1H|	COL1A2-502/C|	COL1A2
+Meles meles|	GPSGEAGTAGPPGTPGPQGLLGAPGILGLPGSR|4H|	COL1A2-757/G|	COL1A2
+Meles meles|	GPSGEAGTAGPPGTPGPQGLLGAPGILGLPGSR|5H|	COL1A2-757/G|	COL1A2
+Meles meles|	GVQGPPGPAGPR|	1H|COL1A1-508/P1|	COL1A1
+Meles meles|	TGHPGTVGPAGIR|0H|COL1A2-978/A|	COL1A2
+Meles meles|	TGHPGTVGPAGIR|1H| COL1A2-978/A|	COL1A2
+
+3. Type the command line.
+
+```
+python3 pampa_craft.py --homology -p table_MelesMeles.tsv -f LutraLutra.fasta -o table_LutraLutra.tsv
+
+```
