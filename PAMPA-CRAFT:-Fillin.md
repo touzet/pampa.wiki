@@ -27,22 +27,27 @@ Name of the peptide table to complete. PAMPA CRAFT will attempt to fill in all b
 
 Name of the new table obtained by completion of the input table.  
 
-
-
 #### Error margin tolerance (-e)
 
 This option is used when peptide sequences are guessed from their observed mass. 
 
+
+#### Taxonomy (-t)
+
 ### Example 1 : Identifying peptide markers based on their positions within the helical region.
+
+Marker P2 is defined by its position in the helical region (292 in COL1A2) and its length (18 amino acids) in mammals
+In this example, the goal is to identify the sequence of marker P2 in three murine species: Mus musculus, Rattus norvegicus, and Rattus rattus. Additionally, you want to compute the corresponding PTMs and mass, and verify whether the peptide undergoes enzymatic digestion.
  
 1. Create a FASTA file containing the COL1A2 sequences for _Mus musculus_,  _Rattus norvegicus_ and _Rattus rattus_: murine.fasta
 
-
-2. Create a peptide table with the following headers, and one raw to describe the P2 marker: P2_peptide_table.tsv
+2. Create a peptide table to document the information you have about P2 (length, helical position, gene) and the information you aim to obtain (sequence, mass, PTMs, digestion) for your species.
 
 | Taxon | Marker | Sequence | Mass | PTM | Hel | Length | Gene | Digested|
 |-------|--------|----------|------|-----|-----|--------|------|---------|
 |       |   P2   |          |      |     | 292 |   18   |COL1A2|
+
+Download the file: table_P2.tsv
 
 3. Type the command.
 
@@ -50,12 +55,14 @@ This option is used when peptide sequences are guessed from their observed mass.
 python3 pampa_craft.py --fillin -p peptide_table_P2.tsv -f murine.fasta -o output_P2.tsv 
 ```
 
+The resulting peptide table output_P2.tsv is as follows.
+
 | Taxon | Marker | Sequence | Mass | PTM | Hel | Length	| Gene | Digested |
 |-------|--------|----------|------|-----|-----|--------|------|----------|
 |Rattus rattus|	P2	|GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H|	292|	18|	COL1A2| Yes |
 |Rattus norvegicus|	P2|	GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H	|292|	18|	COL1A2| Yes |
 |Mus musculus|	P2	| GSPGEAGSAGPAGPPGLR|	1566.75067512066|	2H|	292|	18|	COL1A2| Yes |
 
-See the result file output_P2.tsv
+See the result file: output_P2.tsv
 
 
