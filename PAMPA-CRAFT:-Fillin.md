@@ -33,21 +33,27 @@ Name of the new table obtained by completion of the input table.
 
 This option is used when peptide sequences are guessed from their observed mass. 
 
-### Example 1 : Identifying peptide markers in row sequences based on their positions within the helical region.
+### Example 1 : Identifying peptide markers based on their positions within the helical region.
  
 1. Create a FASTA file containing the COL1A2 sequences for _Mus musculus_,  _Rattus norvegicus_ and _Rattus rattus_: murine.fasta
 
 
 2. Create a peptide table with the following headers, and one raw to describe the P2 marker: P2_peptide_table.tsv
 
-| Species | Marker | Sequence | Mass | PTM | Hel | Length | Gene |
-|---------|--------|----------|------|-----|-----|--------|------|
-|         |   P2   |          |      |     | 292 |   18   |COL1A2|
+| Taxon | Marker | Sequence | Mass | PTM | Hel | Length | Gene |
+|-------|--------|----------|------|-----|-----|--------|------|
+|       |   P2   |          |      |     | 292 |   18   |COL1A2|
 
-3. Type the following command.
+3. Type the command.
 
 ```
 python3 pampa_craft.py --fillin -p peptide_table_P2.tsv -f murine.fasta -o output_P2.tsv 
 ```
+
+| Taxon | Marker | Sequence | Mass | PTM | Hel | Length	| Gene |
+|-------|--------|----------|------|-----|-----|--------|------|
+|Rattus rattus|	P2	|GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H|	292|	18|	COL1A2|
+|Rattus norvegicus|	P2|	GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H	|292|	18|	COL1A2|
+|Mus musculus|	P2	| GSPGEAGSAGPAGPPGLR|	1566.75067512066|	2H|	292|	18|	COL1A2|
 
 See the result file output_P2.tsv
