@@ -30,7 +30,7 @@ See [[PAMPA CRAFT: Homology]]
 
 This module takes as input a peptide table and a collection of MS spectra from the same species. It selects peptide markers from the table that correspond to peaks in the spectra.
 
-See [[PAMPA CRAFT: Selection]
+See [[PAMPA CRAFT: Selection]]
 
 The selection module can be used alone or combined with any of the four other modules.
 For example, _selection_ used in conjunction with _allpeptides_ will cause the program to generate all tryptic peptides, computes their masses, and then selecting only peptides whose theoretical mass matches peaks from the set of spectra. Similarly, _selection_ used in conjunction with _deamidation_ will systematically  apply one deamidation to any legit peptide and then select those whose mass is visible in the set of spectra.
