@@ -1,4 +1,4 @@
-The homology module takes as input a set of target protein sequences, for which peptide markers are unknown, and a set of well-defined peptide markers from related species. Its goal is to identify  peptide markers in the target sequences using local sequence alignment, allowing up to 10% mismatches. The algorithm also checks whether the newly identified peptides can undergo tryptic digestion. Masses and post-translational modifications (PTMs) are computed automatically.
+The homology module takes as input a set of target protein sequences, for which peptide markers are unknown, and a set of well-defined peptide markers from related species. Its goal is to identify  peptide markers in the target sequences by similarity. For that, the algorithm uses  local sequence alignment, allowing up to 10% mismatches. It also checks whether the newly identified peptides can undergo tryptic digestion. Masses and post-translational modifications (PTMs) are computed automatically.
 
 
 ### Usage
@@ -41,11 +41,11 @@ _Option -l:_ This option allows to filter the set of FASTA sequences to limit th
 
 This is the name of the new peptide table created by the program, that contains homologous peptide markers. 
 
-### Example : finding peptide markers for __Lutra lutra__ from the peptides of __Meles meles__
+### Example : finding peptide markers for _Lutra lutra_ from the peptide markers of _Meles meles_
 
-1. Create a Fasta file containing COL1A1 and COL1A2 sequences for __Lutra lutra__
+1. Create a Fasta file containing COL1A1 and COL1A2 sequences for _Lutra lutra_
 
-Download the file:
+Download the file: [LutraLutra.fasta](https://github.com/touzet/pampa/blob/main/Wiki_examples/LutraLutra.fasta)
 
 2. Create a peptide table for the markers of __Meles meles__. 
 
@@ -63,10 +63,17 @@ Meles meles|	GVQGPPGPAGPR|	1H|COL1A1-508/P1|	COL1A1
 Meles meles|	TGHPGTVGPAGIR|0H|COL1A2-978/A|	COL1A2
 Meles meles|	TGHPGTVGPAGIR|1H| COL1A2-978/A|	COL1A2
 
+Download the file: [table_MelesMeles.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/table_MelesMeles.tsv)
+
 3. Type the command line.
 
 ```
 python3 pampa_craft.py --homology -p table_MelesMeles.tsv -f LutraLutra.fasta -o table_LutraLutra.tsv
 
 ```
+
+This creates the result file table_LutraLutra.tsv, that contains new markers for _Lutra Lutra_.
+
+Download the file: [table_LutraLutra.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/table_LutraLutra.tsv)
+
 
