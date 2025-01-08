@@ -7,13 +7,13 @@ If you want to create a limit file, you should follow these easy  guidelines:
 
 * Create a text file.
 * Each line in the file should comprise one or several of these fields :
-	- "OS=" for authorized taxon names  
- 	- "OX=" for authorized taxids	
-	- "GN=" for authorized gene names
-	- "PTM=" for authorized PTMs
-	- "SeqID=" for authorized sequence identifiers
-        - "Deamidation=" for selection of marker names for which deamidation will be applied
-        - "Status=" will use only peptide markers with specified status
+     - "OS=" for authorized taxon names  
+     - "OX=" for authorized taxids	
+     - "GN=" for authorized gene names
+     - "PTM=" for authorized PTMs
+     - "SeqID=" for authorized sequence identifiers
+     - "Deamidation=" for selection of marker names for which deamidation will be applied
+     - "Status=" will use only peptide markers with specified status
 
 * Separate multiple elements for a field with commas.
 
