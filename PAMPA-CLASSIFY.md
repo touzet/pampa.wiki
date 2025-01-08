@@ -126,7 +126,7 @@ When this option is invoked, the software will indicate, for each spectrum, the 
 
 ## Deamidation
 
---deamidation option  allows up to one deamidation to all peptide markers containing at least one asparagine or one glutamine. By default, all markers are processed. This option can be used in conjunction with the -l option with the tag __Deamidation_ to specify the list of peptide markers to process. See below and [[Limiting searches]].  
+--deamidation option  allows up to one deamidation to all peptide markers containing at least one asparagine or one glutamine. By default, all markers are processed. This option can be used in conjunction with the -l option with the tag _Deamidation_ to specify the list of peptide markers to process. See below and [[Limiting searches]].  
 
 ## Options to limit peptide markers (-l)
 It is possible to filter the marker peptides to consider to limit the search according to various criteria such as organism (OS=), taxid (OX=), gene name (GN=), sequence identifier (SeqID=), or PTMs (PTM=), etc.  For that, you can use the '-l' option together with a _limit file_ . The full description of the syntax is given in section [[Limiting searches]]. 
