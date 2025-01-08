@@ -40,50 +40,6 @@ pampa_craft  [-h]
 The description of each of these options is provided below.
 
 
-## Allpeptides
-
-This option allows to infer all tryptic peptides from a set of FASTA sequences through in silico digestion, allowing for up to one missed cleavage. Masses are then automatically computed using PTM inference (see [[PTMs]]).
-
-By default, length of the peptides ranges from 10 to 30 amino-acids. These values can be modified in the config.json file, that is included in PAMPA distribution.
-
-```
-usage:
-pampa_craft --allpeptides
-   -f FASTA      Fasta file for new species
-   -d DIRECTORY  Directory containing Fasta files for new species
-   -l LIMIT      Limit file that allows to select a subset of Fasta sequences (tokens OS, OX, and GN)
-   -s SPECTRA    Path to the MS spectra used to filter out tryptic markers according to the presence or absence of matheir mass 
-   -e ERROR      Error margin tolerance for finding matching peaks (should be used in conjunction with -s)
-   -o OUTPUT     Path to the output file (new peptide table)
-```
-
-#### Target sequences (-f, -d and -l)
-
-The target sequences consist of amino acid sequences in FASTA format that will undergo tryptic digestion. These sequences can be provided either as a (multi-)FASTA file (using the -f option) or as multiple FASTA files within a directory (using the -d option). The use of either -f or -d is required. Additionally, users have the option to selectively limit the set of sequences to a specific subset of organisms, molecules, or sequence identifiers using the -l option.
-
-_Option -f :_ The specified file can contain an arbitrary number of FASTA sequences, coming from various organisms. Refer to the [FASTA sequences](#FASTA sequences) section for details on the syntax used in FASTA headings.
-
-_Option -d:_ The directory can contain an arbitrary number of FASTA files, following the same requirements as with '-f' option.
-Only files with extension _.fa_ or _.fasta_ will be examined. 
-
-_Option -l:_ This option allows to filter the set of FASTA sequences to limit the selection according to the organism (OS=), the taxid (OX=), the gene name (GN=), the sequence identifier (SeqID=). The full description of the syntax is given in section [Limiting searches](#Limiting-searches).
-
-
-
-#### Output file (-o)
-
-This is the name of the new table containing tryptic peptides created by the program. 
-
-
-#### Examples
-
-```
-python3 pampa_craft.py --allpeptides -s SPECTRA_DIR -e 0.1 -f sequences.fasta -o outpute_table.tsv
-```
-
-This command generates all tryptic peptides from the sequences of sequences.fasta, computes the theoretical masses, and
-select tryptic peptides that are present in at least half of the mass spectra present in SPECTRA_DIR. The chosen peptides are then compiled into a new table, output_table.tsv.
-
 
 
 ### Spectra filtering: -s and -e options
