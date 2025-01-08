@@ -1,4 +1,4 @@
-With this option, the input consists of a set of well-defined peptide markers, and the goal is to search a set of target protein sequences for similar peptides. New peptides are discovered through sequence alignment, allowing up to 10% mismatches between peptides. The algorithm also ensures that the new peptides can undergo tryptic digestion and infers new cleavage sites when necessary. Masses are automatically computed. 
+The homology module takes as input a set of target protein sequences, for which peptide markers are unknown, and a set of well-defined peptide markers from related species. Its goal is to identify  peptide markers in the target sequences using local sequence alignment, allowing up to 10% mismatches. The algorithm also checks whether the newly identified peptides can undergo tryptic digestion. Masses and post-translational modifications (PTMs) are computed automatically.
 
 
 ### Usage
@@ -69,3 +69,4 @@ Meles meles|	TGHPGTVGPAGIR|1H| COL1A2-978/A|	COL1A2
 python3 pampa_craft.py --homology -p table_MelesMeles.tsv -f LutraLutra.fasta -o table_LutraLutra.tsv
 
 ```
+
