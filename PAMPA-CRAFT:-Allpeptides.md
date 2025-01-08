@@ -1,4 +1,4 @@
-The allpeptides module allows to infer all tryptic peptides from a set of FASTA sequences through in silico digestion, allowing for up to one missed cleavage. Masses are then automatically computed using PTM inference (see [[PTMs]]). 
+The allpeptides module allows to infer all tryptic peptides from a set of FASTA sequences through in silico digestion. Masses are automatically computed using PTM inference (see [[PTMs]]). 
 By default, length of the peptides ranges from 10 to 30 amino-acids, and in silico digestion allows up to one missed cleavages. These values can be modified in the config.json file, that is included in PAMPA distribution. As an option, allpeptide can be followed by a peak selection step when a collection of MS spectra for the same organism are available.
 
 ```
