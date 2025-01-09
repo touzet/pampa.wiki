@@ -40,3 +40,9 @@ Peptide tables are designed to be in an open format, allowing anyone to create a
 * You can manually create peptide table files using any spreadsheet software and opting for the TSV export format. 
 
 * [[PAMPA CRAFT]] offers automated or semi-automated methods for generating peptide tables from your own data.
+
+## See next
+
+How to utilize peptide tables to analyse MS spectra and identify associated species: [[PAMPA CLASSIFY]]
+
+How to construct peptides tables from know markers or from FASTA sequences : [[PAMPA CRAFT]]
