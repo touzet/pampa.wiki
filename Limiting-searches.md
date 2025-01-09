@@ -1,5 +1,5 @@
 
-Both PAMPA CLASSIFY and PAMPA CRAFT make it possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a _limit file_ that contains a list of constraints. The limit file is then invoked with option -l (see [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]]).
+Both PAMPA CLASSIFY and PAMPA CRAFT make it possible to filter the peptide table or the peptide sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a **limit file** that contains a list of constraints. The limit file is then invoked with option -l (see [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]]).
 
 ## General principle and syntax of a limit file
 
