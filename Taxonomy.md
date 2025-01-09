@@ -2,7 +2,8 @@ PAMPA offers the possibility to add taxonomic information to the species identif
 
 ## Available taxonomy files
 
-PAMPA's taxonomy files are available in the Taxonomy folder of the source code. 
+PAMPA's taxonomy files are available in the Taxonomy folder of the source code. Please avoid modifying these files, as it may damage the behaviour of the program.
+
 
 ## Construction of a taxonomy file
 
