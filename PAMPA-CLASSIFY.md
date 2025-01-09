@@ -39,33 +39,36 @@ options:
   -h, --help            show this help message and exit
 
 Mandatory options:
-  -s SPECTRA            Path to the spectra files (one spectrum per file). Authorized formats: cvs, mgd, mzML.
+  -s SPECTRA            Path to the spectra files 
   -e ERROR              Error margin tolerance for the observation (in Dalton or ppm). 
                         Recommended values: 0.02 for MALDI FTICR and 0.1 for MALDI TOF.
   -o OUTPUT             Output path (should include the output file name)
 
 Selection of organisms, basic usage:
-  --mammals             use pre-computed peptide table and taxonomy for mammals.
+  --mammals             Use pre-computed peptide table and taxonomy for mammals.
 
 Selection of organisms, advanced usage:
   -p PEPTIDE_TABLE [PEPTIDE_TABLE ...]
                         Peptide table(s) (TSV file(s))
-  -f FASTA              Fasta sequences
-  -d DIRECTORY          Directory where to find Fasta files.
+  -f FASTA              FASTA sequences.
+  -d DIRECTORY          Directory where to find FASTA files.
   -t TAXONOMY           Taxonomy (TSV file), optional.
 
-Options to limit peptide markers:
-  -l LIMIT              Limit the set of peptides or fasta sequences to organisms, molecules or sequence ID specified in this file (TXT file)
+Limiting search : 
+  -l LIMIT              Limit the set of peptides or FASTA sequences to organisms, molecules 
+                        or sequence ID specified in this file (text file).
 
 Applying deamidation:
-  --deamidation         Apply deamidation to peptide markers. Can be used in conjunction with the -l option to specify the list of peptide 
-                        markers to process. By default, all markers are processed.
+  --deamidation         Apply deamidation to peptide markers. Can be used in conjunction with the 
+                        -l option to specify the list of peptide  markers to process. By default, 
+                        all markers are processed.
 
 Options for suboptimal solutions:
-  -n NEIGHBOUR          Provide near-optimal solutions within a specified percentage margin, ranging between 0 and 100. Default is 100. 
-                        With -n 100, only optimal solutions are provided.
-  -a                    Provide all solutions within the percentage margin specified with option -n, and not only suboptimal solutions. 
-                        Default is False.
+  -n NEIGHBOUR          Provide near-optimal solutions within a specified percentage margin, 
+                        ranging between 0 and 100. Default is 100.  With -n 100, only optimal 
+                        solutions are computed. 
+  -a                    Provide all solutions within the percentage margin specified with option 
+                        -n, and not only suboptimal solutions. Default is False.
 ```
 
 
@@ -78,19 +81,20 @@ The program processes a batch of mass spectra simultaneously. All mass spectra f
  
 #### Error margin tolerance (-e)
 
-The error margin is related to the resolution of the mass spectrometer, that is its ability to distinguish closely spaced peaks. We employ it to set an upper bound on the deviation between a peak and the theoretical mass of the marker peptide. This option can be expressed in Daltons or in ppm.
+The error margin is related to the resolution of the mass spectrometer and its ability to distinguish closely spaced peaks. This is the
+maximal deviation between a peak and the theoretical mass of the marker peptide. This option can be expressed in Daltons or in ppm.
  -  If the value is smaller than 1, it is assumed to be in Da (Daltons). In this case, recommended values are  0.1 for maldi TOF, and 0.01 for maldi FT.
  -  If the value is larger than 1, it is assumed to be in ppm (parts per million). In this case, recommended values are 50 for maldi TOF, and 5 for maldi FTICR.
 
 
 #### Output files (-o)
 
-This option enables you to specify the name of the main output file, in TSV format. You can include the desired path to the directory where the file should be created. If the specified directory does not exist, it will be created automatically.
+This option is for the name of the main output file, in TSV format. You can include the desired path to the directory where the file should be created. If the specified directory does not exist, it will be created automatically.
 
 
 ## Selection of organisms, basic usage
 
-With the option --mammals, PAMPA utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for species identification. The markers are accessible through _peptide tables_, which are distributed with the code (see the [Peptide tables](Peptide tables) page), together with the taxonomy (see the [Taxonomy](#Taxonomy) section). Please avoid relocating or altering these files, as it may damage the behaviour of PAMPA.
+With the option --mammals, PAMPA utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for mammals. The markers are accessible through _peptide tables_, which are distributed with the code (see the [Peptide tables](Peptide tables) page) along with the taxonomy (see the [[Taxonomy]] page). Please avoid modifying these files in PAMPA source code, as it may damage the behaviour of the program. 
 
 If you want to use custom peptide tables containing  your own set of peptide markers, or generate markers form genetic sequences, you may use option -p, -t, -f and -d options, which allows for more flexibility. These options are described 
 below.  
@@ -108,7 +112,7 @@ Note that you can specify multiple peptide tables by using the -p option repeate
 
 When no peptide markers are available, it is possible to provide FASTA sequences for the representative species instead. These sequences will undergo in silico digestion to identify all tryptic peptides, allowing for up to one missed cleavage. Masses are then automatically computed. 
 
-The provided sequences can be available either in a (multi-)FASTA file ('-f'option), or in a directory containing FASTA files ('-d' option). In both cases, the set of sequences can optionnally be _limited_ to a subset of organisms, molecules or sequence identifiers with '-l' option.
+The provided sequences can be available either in a (multi-)FASTA file ('-f'option), or in a directory containing FASTA files ('-d' option). In both cases, the set of sequences can optionally be _limited_ to a subset of organisms, molecules or sequence identifiers with '-l' option.
 
 _Option -f :_ The specified file can contain an arbitrary number of FASTA sequences, coming from various organisms. Refer to the [FASTA sequences](#FASTA sequences) section for details on the syntax used in FASTA headings.
 
@@ -118,7 +122,7 @@ Only files with extension _.fa_ or _.fasta_ will be examined.
 
 #### Taxonomy (-t)
 
-The program provides an optional feature to include taxonomic information in species identification. In this scenario, you can either provide a taxonomy file or utilize a pre-defined taxonomy file available in the Taxonomy directory. Instructions for constructing your own taxonomy file are detailed in the  [Taxonomy](#Taxonomy) section.
+The program provides an optional feature to include taxonomic information in species identification. In this scenario, you can either provide a taxonomy file or utilize a pre-defined taxonomy file available in the Taxonomy directory. Instructions for constructing your own taxonomy file are detailed in the  [[Taxonomy]] section.
 
 When this option is invoked, the software will indicate, for each spectrum, the taxonomic resolution of the assignment. This is computed as the largest clade of the taxonomy that is compatible with the prediction.
 
@@ -126,8 +130,8 @@ When this option is invoked, the software will indicate, for each spectrum, the 
 
 --deamidation option  allows up to one deamidation to all peptide markers containing at least one asparagine or one glutamine. By default, all markers are processed. This option can be used in conjunction with the -l option with the tag _Deamidation_ to specify the list of peptide markers to process. See below and [[Limiting searches]].  
 
-## Options to limit peptide markers (-l)
-It is possible to filter the marker peptides to consider to limit the search according to various criteria such as organism (OS=), taxid (OX=), gene name (GN=), sequence identifier (SeqID=), or PTMs (PTM=), etc.  For that, you can use the '-l' option together with a _limit file_ . The full description of the syntax is given in section [[Limiting searches]]. 
+## Options to limit the search  (-l)
+It is possible to filter the marker peptides to consider to limit the search according to various criteria such as organism (OS=), taxid (OX=), gene name (GN=), sequence identifier (SeqID=), PTMs (PTM=), markers etc.  For that, you can use the '-l' option together with a _limit file_ . The full description of the syntax is given in section [[Limiting searches]]. 
 
 
 ## Options for suboptimal solutions (-n and -a)
@@ -138,14 +142,14 @@ range as a percentage from 0 to 100, with the default being 100
 (corresponding to solutions with the highest number of marker peptides). 
 For example, if the optimal solution has 11 marker peptides, '-n 80' will provide solutions with 9 markers or more.
 
-The '-a' option is linked to the '-n' option and modifies its behavior. When the '-n' option is used alone, it generates only near-optimal solutions that are not included in any other solution. However, when used together with '-n,' the '-a' option makes the program compute all solutions, even those that are included in other solutions.  
+The '-a' option is linked to the '-n' option and modifies its behaviour. When the '-n' option is used alone, it generates only near-optimal solutions that are not included in any other solution. However, when used together with '-n,' the '-a' option makes the program compute all solutions, even those that are included in other solutions.  
 
 
 ## Description of output files
 
 For each spectrum, the output file will give the best assignment, based on the best P-value.  It contains the following information:
 - Peaks from the spectrum that match the marker peptides,
-- Pvalue: Pvalue of the assignment  
+- Pvalue: P-value of the assignment  
 - Score: the total number of marker peptides, 
 - Assignment: largest subtree of the taxonomy that is compatible with the marker peptides found,
 - Rank: Taxonomic rank of the assignment (e.g. species, genus, family),
