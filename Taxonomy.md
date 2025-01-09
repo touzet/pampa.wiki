@@ -1,4 +1,8 @@
-PAMPA offers the possibility to add taxonomic information to the species identification. In this case, it uses a taxonomy file. Such files are available in the Taxonomy folder of the source code of PAMPA. Alternatively, users can define their own taxonomy file. 
+PAMPA offers the possibility to add taxonomic information to the species identification. In this case, it uses a taxonomy file. PAMPA source code comes with several pre-computed taxonmy files. Alternatively, users can define their own taxonomy file. 
+
+## Available taxonomy files
+
+PAMPA's taxonomy files are available in the Taxonomy folder of the source code. 
 
 ## Construction of a taxonomy file
 
@@ -12,7 +16,7 @@ You can obtain this type of file directly from UniProt (https://www.uniprot.org/
 4. Choose the TSV format and customize the columns in the following order: Common name, Scientific name, Parent, and Rank.
 5. Proceed to download the taxonomy file.
 
-See an [example](https://github.com/touzet/pampa/blob/main/Wiki_examples/taxonomy_caprinae.tsv)(taxonomy of caprinae).
+See an [example](https://github.com/touzet/pampa/blob/main/Wiki_examples/taxonomy_caprinae.tsv) (taxonomy of caprinae).
 
 ## Utilization of a taxonomy file
 
