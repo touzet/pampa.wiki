@@ -1,4 +1,8 @@
-PAMPA offers the possibility to add taxonomic information to the species identification. In this case, it uses a taxonomy file. Such files are available in the Taxonomy folder of the source code of PAMPA. Alternatively, users can create their own taxonomy file. The taxonomy must be in the form of a Tab-Separated Values (TSV) file comprising five columns: Taxid, Common name, Scientific name, Parent (taxid), and Rank (species, genus, etc.).
+PAMPA offers the possibility to add taxonomic information to the species identification. In this case, it uses a taxonomy file. Such files are available in the Taxonomy folder of the source code of PAMPA. Alternatively, users can define their own taxonomy file. 
+
+## Construction of a taxonomy file
+
+The taxonomy must be in the form of a Tab-Separated Values (TSV) file comprising five columns: Taxid, Common name, Scientific name, Parent (taxid), and Rank (species, genus, etc.).
 
 You can obtain this type of file directly from UniProt (https://www.uniprot.org/taxonomy) by following these steps:
 
@@ -7,6 +11,8 @@ You can obtain this type of file directly from UniProt (https://www.uniprot.org/
 3. Locate the 'download' link.
 4. Choose the TSV format and customize the columns in the following order: Common name, Scientific name, Parent, and Rank.
 5. Proceed to download the taxonomy file.
+
+See an (taxonomy of caprinae).
 
 ## Utilization of a taxonomy file
 
