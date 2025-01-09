@@ -13,7 +13,7 @@ A peptide table is a TSV (Tab-Separated Value) file where the first row of the f
 Sixteen fields are recognized by PAMPA.
 
 * Rank: Taxonomic rank
-* Taxid: Taxonomic identifier
+* TaxID: Taxonomic identifier
 * Taxon name: Scientific name
 * Sequence: Marker peptide sequence
 * PTM: Description of post-translational modifications (PTMs) applied to the marker peptide (see [[PTMs]]). 
@@ -22,11 +22,11 @@ Sixteen fields are recognized by PAMPA.
 * Gene: Gene name, e.g., COL1A1
 * Hel: Start position of the peptide marker relatively to the helical region
 * Length: Length of the peptide marker
-* SeqId: Sequence identifier(s) of the protein sequence from which the marker peptide is derived
+* SeqID: Sequence identifier(s) of the protein sequence from which the marker peptide is derived
 * Begin: Start position of the peptide marker within the protein sequence
 * End: End position of the peptide marker within the protein sequence
 * Digestion (yes/no): the peptide is a tryptic peptide. 
-* Status: Information on the peptide’s validation method (e.g., genetic analysis, MS, or MS/MS)
+* Status: Information on the peptide’s validation method (e.g., genetic, MS, or MS/MS)
 * Comment: Additional comments about the marker
 
 Not all fields need to be initialized; you can select the relevant ones based on the context. You also have the option to include additional fields (i.e., extra columns) for your own purposes. These fields will be disregarded by PAMPA.
@@ -39,4 +39,4 @@ Peptide tables are designed to be in an open format, allowing anyone to create a
 
 * You can manually create peptide table files using any spreadsheet software and opting for the TSV export format. 
 
-* [[PAMPA CRAFT]] offers automated or semi-automated methods for generating or supplementing peptide tables.
+* [[PAMPA CRAFT]] offers automated or semi-automated methods for generating peptide tables from your own data.
