@@ -1,19 +1,17 @@
-The module PAMPA CLASSIFY is for **species identification**. It processes a set of MS mass spectra as input and determines the best taxonomic assignment for each spectrum using a curated collection of peptide markers. Users also have the option to provide their own customized set of peptide markers and taxonomies for species. Furthermore, when marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion.
+PAMPA CLASSIFY is for **species identification**. It processes a set of MS spectra as input and determines the best taxonomic assignment for each spectrum using a database of peptide markers. For that,  PAMPA includes a selection of curated peptide markers. Users also have the option to provide their own customized set of peptide markers. When marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion. You can also provide a taxonomy to enable the program to interpret diverse assignment possibilities within the taxonomic space.
 
-PAMPA CLASSIFY is  capable of processing any number of mass spectra in a single run and conducting in-depth exploration of diverse assignment possibilities within the taxonomic space.
-
-
+PAMPA CLASSIFY is  capable of processing any number of mass spectra in a single run. 
 
 ## Quick start
 
 In its most basic usage, PAMPA CLASSIFY requires four parameters:
 
-*  -s:  path to the spectra files to process. Authorized formats are cvs, mgd and mzML, 
+*  -s:  path to the spectra files to process.  Authorized formats are cvs, mgd and mzML. See [[Mass spectra]]
 *  -e:  error margin tolerance for the peaks (in Dalton or ppm),
-* --mammals: use all mammals for the search
-*  -o:  name of the main output file 
+* --mammals: use all mammals for the search, 
+*  -o:  name of the main output file .
 
-The command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1.
+The command below executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da.
 
 ```
 python3 pampa_classify.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
