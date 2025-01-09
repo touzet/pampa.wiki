@@ -15,9 +15,10 @@ The mass modification is as follows:
 
 When the PTM description field is left empty in the peptide table, it signifies that PTMs are not specified. In such cases, PAMPA attempts to infer PTMs based on the following rules: 
 
-  - The number of hydroxyprolines is determined empirically using the following formula: Let 'p' represent the total number of prolines in the peptide, and 'pp' represent the number of prolines involved in the pattern 'GxP'. If the difference 'p-pp' is less than 3, then 'pp' hydroxyprolines are applied. If 'p-pp' is 3 or greater, 'pp' hydroxyprolines and 'pp+1' hydroxyprolines are applied.
+**Hydroxyprolines**: The number of is determined empirically from the total number of prolines in the peptide. We use the following formula: Let 'p' represent the number of prolines in the peptide, and 'pp' represent the number of prolines involved in the pattern 'GxP'. If the difference 'p-pp' is less than 3, then 'pp' hydroxyprolines are applied. If 'p-pp' is 3 or greater, 'pp' hydroxyprolines and 'pp+1' hydroxyprolines are applied.
 
- - For each peptide marker, it is possible to apply one deamidation in a systematic way with the --deamidation option (available in both PAMPA CLASSIFY and PAMPA CRAFT).  This modification will apply only on peptides whose sequence contains at least an asparagine or a glutamine. It is possible to specify the set of markers impacted by the modification using a limit file (see [[Limiting searches]]).
+**Deamidation**: For each peptide marker, it is possible to apply one deamidation in a systematic way with the --deamidation option (available in both PAMPA CLASSIFY and PAMPA CRAFT).  This modification will apply only on peptides whose sequence contains at least an asparagine or a glutamine. It is possible to specify the set of markers impacted by the modification using a limit file (see [[Limiting searches]]).
 
+**Phosphorylation**: When needed, phosphorylation should be added manually in the peptide table, by editing the PTM description.
 
- - When needed, phosphorylation should be added manually in the peptide table, by editing the PTM description.
+In all cases, it is possible to edit the PTM field manually in the peptide table.
