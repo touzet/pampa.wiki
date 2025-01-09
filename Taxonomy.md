@@ -12,7 +12,7 @@ You can obtain this type of file directly from UniProt (https://www.uniprot.org/
 4. Choose the TSV format and customize the columns in the following order: Common name, Scientific name, Parent, and Rank.
 5. Proceed to download the taxonomy file.
 
-See an (taxonomy of caprinae).
+See an [example](https://github.com/touzet/pampa/blob/main/Wiki_examples/taxonomy_caprinae.tsv)(taxonomy of caprinae).
 
 ## Utilization of a taxonomy file
 
