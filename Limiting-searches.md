@@ -3,17 +3,17 @@ Both PAMPA CLASSIFY and PAMPA CRAFT make it possible to filter the peptide table
 
 ## General principle and syntax of a limit file
 
-If you want to create a limit file, you should follow these easy  guidelines:
+If you want to create a limit file, you should follow these guidelines:
 
 * Create a text file.
 * Each line in the file should comprise one or several of these fields :
      - "OS=" for authorized taxon names  
      - "OX=" for authorized taxids	
      - "GN=" for authorized gene names
-     - "PTM=" for authorized PTMs
      - "SeqID=" for authorized sequence identifiers
-     - "Deamidation=" for selection of marker names for which deamidation will be applied
+     - "PTM=" for authorized PTMs
      - "Status=" will use only peptide markers with specified status
+     - "Deamidation=" for selection of marker names for which deamidation will be applied
 
 * Separate multiple elements for a field with commas.
 
@@ -22,9 +22,10 @@ The limit file can comprise an arbitrary number of lines, with each line represe
 In the presence of a taxonomy (as is the case with the pre-computed model --mammals), the OS and OX fields become applicable to clades at any taxonomic rank (e.g. genus, family, order). In such instances, the constraint will choose all descendants accordingly. 
 
 
-## Examples for peptide tables
+## Examples for FASTA sequences
 
-If you want to limit your search to a specific set of organisms, your file might look like this: 
+If you want to limit your search to a specific set of organisms from a FASTA file or a set of FASTA files, the limit file might look like this: 
+
 ```
 OS= Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus   
 ```   
@@ -35,19 +36,38 @@ OS=Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus GN=COL1A2
 ```  
 This means that the search will focus on markers from COL1A2 within the specified organisms.
 
-Assume now that you want to further refine this selection and  exclude certain PTMs, such as deamidation and  phosporylation. Then you have to add one contraint to authorize only hydroxylation. This gives:
-```
-OS=Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus GN=COL1A1 PTM=H
-```  
-
-
-
-Finally, in the presence of a taxonomy (as is the case with PAMPA light), the OS and OX fields become applicable to clades at any taxonomic rank (e.g. genus, family, order). In such instances, the constraint will choose all descendants accordingly. 
+In the presence of a taxonomy, the OS and OX fields become applicable to clades at any taxonomic rank (e.g. genus, family, order). In such instances, the constraint will choose all descendants accordingly. 
 
 ```
 OS=Pecora GN=COL1A1
 ```
-This will select all COL1A1 markers for species from the Pecora infraorder. Equivalently, you might have used the taxid of Pecora, with the OX field.
+This will select all COL1A1 markers for species from the Pecora infraorder. Equivalently, you might have used the taxID of Pecora, with the OX field.
 ```
 OX=35500 GN=COL1A1
 ```
+
+## Examples for peptide tables
+
+The same logic applies to select peptide markers in a peptide tables. Besides OS, OX, and GN token, the constrains can also apply to 
+PTM  and Status token.
+
+```
+OS=Pecora GN=COL1A1 PTM=H 
+```  
+The constraint "PTM=H" (H is for hydroxylation) excludes markers with deamidations.
+
+If you want to further refine this selection and  use only peptide markers whose status is MS or MS/MS, you should type:
+
+```
+OS=Pecora GN=COL1A1 PTM=H Status=MS, MS/MS
+```  
+
+## Example for deamidation
+
+The deamidation token  comes with the --deamidation option of PAMPA CRAFT and PAMPA CLASSIFY. It allows to specify the list of markers for which deamidation can be applied.
+
+```
+Deamidation= COL1A2-978/A, COL1A1-586/F
+```
+
+If no limit file is provided, or if the limit file does not contain this token, all markers will be eligible to deamidation.
