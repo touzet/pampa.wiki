@@ -29,4 +29,4 @@ It does not handle the standard preprocessing and cleaning of MS spectra (calibr
 * [[Taxonomy]]
 * [[Limiting searches]]
 
-We recommend starting by reviewing the general format and definition of [[Peptide tables]], as it covers fundamental concepts shared across both scripts.  Afterwards, you may refer to the comprehensive documentation of  [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]] for more in-depth details.
+We recommend starting by reviewing the general format and definition of [[Peptide tables]], as it covers fundamental concepts shared across both scripts.  Afterwards, you may refer to the comprehensive documentation of  [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]].
