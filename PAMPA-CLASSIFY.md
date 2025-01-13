@@ -1,6 +1,6 @@
 PAMPA CLASSIFY is for **species identification**. It processes a set of MS spectra as input and determines the best taxonomic assignment for each spectrum using a database of peptide markers. For that,  PAMPA includes a selection of curated peptide markers. Users also have the option to provide their own customized set of peptide markers. When marker peptides are not available, genetic sequences can be supplied to enable the automatic inference of peptides through in silico digestion. You can also provide a taxonomy to enable the program to interpret diverse assignment possibilities within the taxonomic space.
 
-PAMPA CLASSIFY is  capable of processing any number of mass spectra in a single run. 
+PAMPA CLASSIFY is capable of processing any number of mass spectra in a single run. 
 
 ## Quick start
 
@@ -17,6 +17,7 @@ The command below executes the program on all mass spectra within the 'SpectraFo
 python3 pampa_classify.py -s SpectraFolder -e 0.1 -o resultFile.tsv --mammals
 ```
 
+The peptide table corresponding to the mammal model is visible at [[https://docs.google.com/spreadsheets/d/1nwELNshZxF0h6DkIFNAYXDJqmq4NOSUOLWQlTZIzUDQ]]
 
 ## Full Command-line
 
