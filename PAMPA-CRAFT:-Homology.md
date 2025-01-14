@@ -1,7 +1,7 @@
 The homology module takes as input a set of target protein sequences, for which peptide markers are unknown, and a set of well-defined peptide markers from related species. Its goal is to identify  peptide markers in the target sequences by similarity. For that, the algorithm uses  local sequence alignment, allowing up to 10% mismatches. It also checks whether the newly identified peptides can undergo tryptic digestion. Masses and post-translational modifications (PTMs) are computed automatically.
 
 
-### Usage
+## Usage
 ```
 python3 pampa_craft --homology
    -p PEPTIDE_TABLE [PEPTIDE_TABLE]
@@ -41,7 +41,7 @@ _Option -l:_ This option allows to filter the set of FASTA sequences to limit th
 
 This is the name of the new peptide table created by the program, that contains homologous peptide markers. 
 
-### Example : finding peptide markers for _Lutra lutra_ from the peptide markers of _Meles meles_
+## Example : finding peptide markers for _Lutra lutra_ from the peptide markers of _Meles meles_
 
 1. Create a Fasta file containing COL1A1 and COL1A2 sequences for _Lutra lutra_
 
