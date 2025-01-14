@@ -26,20 +26,21 @@ The peptide table corresponding to the mammal model is visible at [[https://docs
 python3 pampa_classify.py -s Spectra -e 0.1 -o result.tsv --mammals
 ```
 
-This command executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da.
+This command executes the program on all mass spectra within the 'Spectra' directory, compiles the primary results into the TSV file 'result.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da.
 
 
-You should obtain three result files:
+'result.tsv' is the main output file. For each spectrum, it gives the best assignment, based on the best P-value. It contains the following information:
 
-* _result.tsv_ (TSV file): This is the main output file. For each spectrum, it gives the best assignment, based on the best P-value.  It contains the following information:
-   * Peaks from the spectrum that match the marker peptides,
-   * Pvalue: P-value of the assignment  
-   * Score: the total number of marker peptides, 
-   * Assignment: largest subtree of the taxonomy that is compatible with the marker peptides found,
-   * Rank: taxonomic rank of the assignment (e.g. species, genus, family),
-   * Species: the list of species supporting the assignment., with a assignment for each spectrum (download)
+* Peaks from the spectrum that match the marker peptides,
+* Pvalue: P-value of the assignment  
+* Score: the total number of peptide markers, 
+* Assignment: largest subtree of the taxonomy that is compatible with the marker peptides found,
+* Rank: taxonomic rank of the assignment (e.g. species, genus, family),
+* Species: the list of species supporting the assignment., with a assignment for each spectrum (download)
 
-*  _detail_result.tsv_ (TSV file): this file contains the detail of the assignment: which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
+Two other accompanying files are automatically created, in the same directory.
+
+*  _detail_result.tsv_ (TSV file): This file contains the detail of the assignment, which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
 
 *  _report_result.txt_ (TXT file): This is an auxiliary file that provides details about the job, including number of mass spectra, number of species tested,  parameters, and other related information.
 
