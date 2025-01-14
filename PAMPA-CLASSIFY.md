@@ -42,9 +42,9 @@ Download : [results.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples
 
 Two other accompanying files are automatically created, in the same directory.
 
-*  [detail_results.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/detail_results.zip) (TSV file): This file contains the detail of the assignment, which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
+*  [detail_results.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/detail_results.tsv) (TSV file): This file contains the detail of the assignment, which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
 
-*  [report_results.txt](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/reposrt_results.txt) (TXT file): This is an auxiliary file that provides details about the job, including number of mass spectra, number of species tested,  parameters, and other related information. 
+*  [report_results.txt](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/report_results.txt) (TXT file): This is an auxiliary file that provides details about the job, including number of mass spectra, number of species tested,  parameters, and other related information. 
 
 Warnings generated during execution are reported in the warning.log file.
 
