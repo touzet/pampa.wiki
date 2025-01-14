@@ -23,12 +23,12 @@ The peptide table corresponding to the mammal model is visible at [[https://docs
 3. Type the command
 
 ```
-python3 pampa_classify.py -s Spectra -e 0.1 -o result.tsv --mammals
+python3 pampa_classify.py -s Spectra -e 0.1 -o results.tsv --mammals
 ```
 
 This command executes the program on all mass spectra within the 'Spectra' directory. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da. 
 
-The primary output file is _result.tsv_. It can be opened with any spreadsheet tool. For each spectrum, it provides the best assignment, determined by the lowest P-value. The file includes the following information:
+The primary output file is _results.tsv_. It can be opened with any spreadsheet tool. For each spectrum, it provides the best assignment, determined by the lowest P-value. The file includes the following information:
 
 * Peaks from the spectrum that match the marker peptides,
 * Pvalue: P-value of the assignment  
@@ -37,14 +37,14 @@ The primary output file is _result.tsv_. It can be opened with any spreadsheet t
 * Rank: taxonomic rank of the assignment (e.g. species, genus, family),
 * Species: the list of species supporting the assignment., with a assignment for each spectrum (download)
 
-Download 
+Download : [results.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/results.tsv)
 
 
 Two other accompanying files are automatically created, in the same directory.
 
-*  _detail_result.tsv_ (TSV file): This file contains the detail of the assignment, which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
+*  [detail_results.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/detail_results.zip) (TSV file): This file contains the detail of the assignment, which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
 
-*  _report_result.txt_ (TXT file): This is an auxiliary file that provides details about the job, including number of mass spectra, number of species tested,  parameters, and other related information.
+*  [report_results.txt](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/reposrt_results.txt) (TXT file): This is an auxiliary file that provides details about the job, including number of mass spectra, number of species tested,  parameters, and other related information. 
 
 Warnings generated during execution are reported in the warning.log file.
 
