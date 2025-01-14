@@ -16,9 +16,9 @@ In its most basic usage, PAMPA CLASSIFY requires four parameters:
 
 The peptide table corresponding to the mammal model is visible at [[https://docs.google.com/spreadsheets/d/1nwELNshZxF0h6DkIFNAYXDJqmq4NOSUOLWQlTZIzUDQ]]
 
-### Example
+## Example
 
-1. Download the (Spectra.zip)[https://github.com/touzet/pampa/blob/main/Wiki_examples/Spectra.zip] file.
+1. Download the [Spectra.zip](https://github.com/touzet/pampa/blob/main/Wiki_examples/Spectra.zip) file.
 2. Unizip it. The archive contains six MALDI-TOF spectra.
 3. Type the command
 
@@ -29,8 +29,21 @@ python3 pampa_classify.py -s Spectra -e 0.1 -o result.tsv --mammals
 This command executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da.
 
 4. You should obtain three result files:
-* _result.tsv_ : This is the main file, with a assignment for each spectrum (download)
-* _report_result.txt_ : This is an auxiliary file that provides details about the job, including data, parameters, and other related information.
+
+* _result.tsv_ (TSV file): This is the main output file. For each spectrum, it gives the best assignment, based on the best P-value.  It contains the following information:
+- Peaks from the spectrum that match the marker peptides,
+- Pvalue: P-value of the assignment  
+- Score: the total number of marker peptides, 
+- Assignment: largest subtree of the taxonomy that is compatible with the marker peptides found,
+- Rank: Taxonomic rank of the assignment (e.g. species, genus, family),
+- Species: the list of species supporting the assignment., with a assignment for each spectrum (download)
+
+* - _detail_result.tsv_ (TSV file): this file contains the detail of the assignment: which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
+
+* _report_result.txt_ (TXT file): This is an auxiliary file that provides details about the job, including number of mass spectra, number of species tested,  parameters, and other related information.
+
+Warnings generated during execution are reported in the warning.log file.
+
 
 
 ## Full Command-line
@@ -87,7 +100,7 @@ Options for suboptimal solutions:
 ```
 
 
-## Mandatory options
+## Mandatory options: spectra and output file
 
 #### Mass spectra (-s) 
 
@@ -160,22 +173,6 @@ For example, if the optimal solution has 11 marker peptides, '-n 80' will provid
 The '-a' option is linked to the '-n' option and modifies its behaviour. When the '-n' option is used alone, it generates only near-optimal solutions that are not included in any other solution. However, when used together with '-n,' the '-a' option makes the program compute all solutions, even those that are included in other solutions.  
 
 
-## Description of output files
-
-For each spectrum, the output file will give the best assignment, based on the best P-value.  It contains the following information:
-- Peaks from the spectrum that match the marker peptides,
-- Pvalue: P-value of the assignment  
-- Score: the total number of marker peptides, 
-- Assignment: largest subtree of the taxonomy that is compatible with the marker peptides found,
-- Rank: Taxonomic rank of the assignment (e.g. species, genus, family),
-- Species: the list of species supporting the assignment.
-
-Two other accompanying files are automatically created, in the same directory.
-
-- detail_&lt;outputfile&gt; (TSV file): this file contains the detail of the assignment: which markers are found for which species. It also provides the intensity of the peaks used in the assignment.
-- report_&lt;outputfile&gt; (TXT file): this file contains a report on the run's inputs (number of mass spectra, number of species tested,  parameters...)
-
-Warnings generated during execution are reported in the warning.log file.
 
 
 
