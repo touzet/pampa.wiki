@@ -30,12 +30,13 @@ This command executes the program on all mass spectra within the 'Spectra' direc
 
 The primary output file is _results.tsv_. It can be opened with any spreadsheet tool. For each spectrum, it provides the best assignment, determined by the lowest P-value. The file includes the following information:
 
-* Peaks from the spectrum that match the marker peptides,
-* Pvalue: P-value of the assignment  
-* Score: the total number of peptide markers, 
-* Assignment: largest subtree of the taxonomy that is compatible with the marker peptides found,
+* Peaks from the spectrum that match the peptide markers of the database,
+* Pvalue: P-value of the assignment,  
+* Score: total number of matching peptide markers, 
+* Assignment: smallest subtree of the taxonomy that is compatible with the set of species found,
 * Rank: taxonomic rank of the assignment (e.g. species, genus, family),
-* Species: the list of species supporting the assignment., with a assignment for each spectrum (download)
+* Uncertainty: largest subtree of the taxonomy that is compatible with the set of species found,
+* Species: list of species supporting the assignment.
 
 Download : [results.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/results.tsv)
 
