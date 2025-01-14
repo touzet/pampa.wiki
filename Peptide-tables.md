@@ -35,7 +35,8 @@ Not all fields need to be initialized; you can select the relevant ones based on
 
 Peptide tables are designed to be in an open format, allowing anyone to create and modify them. In practice, there are several methods for obtaining peptide tables.
 
-*  Several pre-defined tables are included with the PAMPA code, accessible in the Peptide_tables directory. You can use them, copy them and modify them. Please avoid relocating or altering the original files, as they are utilized by option --mammals. 
+*  Several pre-defined tables are included with the PAMPA code, accessible in the Peptide_tables directory. You can use them, copy them and modify them. Please avoid relocating or altering the original files, as they are utilized by the program. Those peptide tables are visible 
+at https://docs.google.com/spreadsheets/d/1nwELNshZxF0h6DkIFNAYXDJqmq4NOSUOLWQlTZIzUDQ .
 
 * You can manually create peptide table files using any spreadsheet software and opting for the TSV export format. 
 
