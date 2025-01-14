@@ -6,7 +6,7 @@ If FASTA sequences are provided, it can calculate peptide positions or, converse
 
 Lastly, it can also check wether a given 
 
-### Usage
+## Usage
 
 ```
  python3 pampa_craft --fillin 
@@ -34,7 +34,7 @@ This option is used when peptide sequences are guessed from their observed mass.
 
 #### Taxonomy (-t)
 
-### Example 1 : Identifying peptide markers based on their positions within the helical region.
+## Example 1 : Identifying peptide markers based on their positions within the helical region.
 
 Marker P2 is defined by its position in the helical region (292 in COL1A2) and its length (18 amino acids) in mammals
 In this example, the goal is to identify the sequence of marker P2 in three murine species: Mus musculus, Rattus norvegicus, and Rattus rattus. Additionally, you want to compute the corresponding PTMs and mass, and verify whether the peptide undergoes enzymatic digestion.
