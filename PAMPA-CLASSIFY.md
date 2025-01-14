@@ -26,10 +26,9 @@ The peptide table corresponding to the mammal model is visible at [[https://docs
 python3 pampa_classify.py -s Spectra -e 0.1 -o result.tsv --mammals
 ```
 
-This command executes the program on all mass spectra within the 'Spectra' directory, compiles the primary results into the TSV file 'result.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da.
+This command executes the program on all mass spectra within the 'Spectra' directory. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da. 
 
-
-'result.tsv' is the main output file. For each spectrum, it gives the best assignment, based on the best P-value. It contains the following information:
+The primary output file is _result.tsv_. It can be opened with any spreadsheet tool. For each spectrum, it provides the best assignment, determined by the lowest P-value. The file includes the following information:
 
 * Peaks from the spectrum that match the marker peptides,
 * Pvalue: P-value of the assignment  
@@ -37,6 +36,9 @@ This command executes the program on all mass spectra within the 'Spectra' direc
 * Assignment: largest subtree of the taxonomy that is compatible with the marker peptides found,
 * Rank: taxonomic rank of the assignment (e.g. species, genus, family),
 * Species: the list of species supporting the assignment., with a assignment for each spectrum (download)
+
+Download 
+
 
 Two other accompanying files are automatically created, in the same directory.
 
