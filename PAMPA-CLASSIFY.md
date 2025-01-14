@@ -18,8 +18,8 @@ The peptide table corresponding to the mammal model is visible at [[https://docs
 
 ### Example
 
-1. Download the Spectra.zip file
-2. Unizip it. This archive contains six MALDI-TOF spectra
+1. Download the (Spectra.zip)[https://github.com/touzet/pampa/blob/main/Wiki_examples/Spectra.zip] file.
+2. Unizip it. The archive contains six MALDI-TOF spectra.
 3. Type the command
 
 ```
@@ -28,9 +28,9 @@ python3 pampa_classify.py -s Spectra -e 0.1 -o result.tsv --mammals
 
 This command executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da.
 
-4. You obtain three result files:
-* result.tsv is the main file, with a assignment for each spectrum (download)
-* report_result.txt is an auxiliary file that provides details about the job, including data, parameters, and other related information.
+4. You should obtain three result files:
+* _result.tsv_ : This is the main file, with a assignment for each spectrum (download)
+* _report_result.txt_ : This is an auxiliary file that provides details about the job, including data, parameters, and other related information.
 
 
 ## Full Command-line
