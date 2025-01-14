@@ -4,11 +4,11 @@
 
 It has three main components:
 
-* an open format, called  [[peptide tables]], for describing, storing, and sharing peptide markers
+* an open format, called  [[peptide tables]], for describing, storing, and sharing peptide markers, 
 
-* a script, called [[PAMPA CRAFT]], to  create and manage peptide markers within this format: 
+* a script, called [[PAMPA CRAFT]], to  create and manage peptide markers within this format, 
 
-* a script, called [[PAMPA CLASSIFY]],  for species identification from MS spectra, compatible with both MALDI-TOF and MALDI-FT-ICR spectra: 
+* a script, called [[PAMPA CLASSIFY]],  for species identification from MS spectra, compatible with both MALDI-TOF and MALDI-FT-ICR spectra.
 
 **What PAMPA does not do:**
 It does not handle the standard preprocessing and cleaning of MS spectra (calibration, replicates, deisotoping). These steps should be carried out by external scripts.
