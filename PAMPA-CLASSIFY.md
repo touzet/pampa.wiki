@@ -18,7 +18,7 @@ The peptide table corresponding to the mammal model is visible at [[https://docs
 
 ## Example
 
-1. Download the [Spectra.zip](https://github.com/touzet/pampa/blob/main/Wiki_examples/Spectra.zip) file.
+1. Download the [Spectra.zip](https://github.com/touzet/pampa/blob/main/Wiki_examples/Classify/Spectra.zip) file.
 2. Unizip it. The archive contains six MALDI-TOF spectra.
 3. Type the command
 
