@@ -28,7 +28,7 @@ python3 pampa_classify.py -s Spectra -e 0.1 -o result.tsv --mammals
 
 This command executes the program on all mass spectra within the 'SpectraFolder' directory, compiles the primary results into the TSV file 'resultFile.tsv'. The taxonomic model utilized is 'mammals', and the error margin tolerance for masses is set to 0.1 Da.
 
-4. You should obtain three result files:
+You should obtain three result files:
 
 * _result.tsv_ (TSV file): This is the main output file. For each spectrum, it gives the best assignment, based on the best P-value.  It contains the following information:
 - Peaks from the spectrum that match the marker peptides,
