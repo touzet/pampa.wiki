@@ -10,16 +10,17 @@ understanding. They include sequence, mass, PTMs, genetic context, analytical st
 
 A peptide table is a TSV (Tab-Separated Value) file where the first row of the file contain column headings, each other row corresponds to a peptide and each column to a field. Such type of file can be created and visualized by any spreadsheet software (such as Excel, Google Sheets, LibreOffice, Numbers). 
 
-Sixteen fields are recognized by PAMPA.
+Seventeen fields are recognized by PAMPA.
 
-* Rank: Taxonomic rank
+* Rank: Taxonomic rank (e.g., Species, Family, Order)
 * TaxID: Taxonomic identifier
 * Taxon name: Scientific name
+* Common name: Common name corresponding to the scientific name
 * Sequence: Marker peptide sequence
-* PTM: Description of post-translational modifications (PTMs) applied to the marker peptide (see [[PTMs]]). 
+* PTM: Description of post-translational modifications (PTMs) applied to the peptide marker (see [[PTMs]]). 
 * Marker: Marker name
 * Mass: Peptide mass
-* Gene: Gene name, e.g., COL1A1
+* Gene: Gene name (e.g., COL1A1)
 * Hel: Start position of the peptide marker relatively to the helical region
 * Length: Length of the peptide marker
 * SeqID: Sequence identifier(s) of the protein sequence from which the marker peptide is derived
