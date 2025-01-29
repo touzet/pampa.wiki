@@ -1,5 +1,5 @@
 
-Both PAMPA CLASSIFY and PAMPA CRAFT make it possible to filter markers from the peptide tables or FASTA sequences to limit the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a **limit file** that contains a list of constraints. The limit file is then invoked with option -l (see [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]] documentation).
+Both PAMPA CLASSIFY and PAMPA CRAFT make it possible to filter markers from the peptide tables or FASTA sequences to narrow down the search according to various criteria such as organism, gene name, sequence identifier, PTMs, etc.  This is done by creating a **limit file** that contains a list of constraints. The limit file is then invoked with option -l (see [[PAMPA CLASSIFY]] and [[PAMPA CRAFT]] documentation).
 
 ## General principle and syntax of a limit file
 
@@ -30,7 +30,7 @@ If you want to limit your search to a specific set of organisms from a FASTA fil
 OS= Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus   
 ```   
 
-Of course, you can combine constraints to narrow down your search. For instance, limiting the search to markers coming from COL1A2 gives:
+You can combine constraints. For instance, limiting the search to markers coming from COL1A2 gives:
 ```
 OS=Diceros bicornis, Cervus elaphus, Bos taurus, Equus caballus GN=COL1A2
 ```  
