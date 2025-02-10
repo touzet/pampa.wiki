@@ -4,7 +4,6 @@ It can automatically compute masses for peptides that lack  this information.  P
 
 If FASTA sequences are provided, it can calculate peptide positions or, conversely, deduce the sequence of a peptide marker from its position in the sequence. If only the mass is available, it will search for all tryptic peptides whose mass is compatible.
 
-Lastly, it can also check wether a given 
 
 ## Usage
 
