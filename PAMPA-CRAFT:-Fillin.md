@@ -47,10 +47,17 @@ This option is used when peptide sequences are guessed from their observed mass.
 Name of a taxonomy file that will be used to infer taxonomic information: genus, family, order, common name, TaxID, taxon name for example.
 The full description of the syntax is given in section [[Taxonomy]].
 
+## Example 1 : Adding and modifying PTMs 
 
-## Example 1 : Identifying peptide markers based on their positions within the helical region
+The peptide F of _Mus musculus_ is known to have sequence "GLTGPIGPPGPAGAPGDKGEAGPSGPPGPTGAR" and m/z 2895.4 (3 hydroxyprolines).
+You would like to add F+16 (4 hydroxyprolines) and also to allow for one deamidation.
 
-Marker P2 is defined by its position in the helical region (292 in COL1A2) and its length (18 amino acids) in mammals
+
+
+
+## Example 2 : Identifying peptide markers based on their positions within the helical region
+
+Marker P2 is defined  in mammals by its start position in the helical region (292 in COL1A2) and its length (18 amino acids).
 In this example, the goal is to identify the sequence of marker P2 in three murine species: _Mus musculus_, _Rattus norvegicus_, and _Rattus rattus_. Additionally, you want to compute the corresponding PTMs and mass, and verify whether the peptide undergoes enzymatic digestion.
  
 1. Create a FASTA file containing the COL1A2 sequences for _Mus musculus_,  _Rattus norvegicus_ and _Rattus rattus_.
@@ -82,7 +89,7 @@ The resulting peptide table output_P2.tsv is as follows.
 See the result file: [output_P2.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/output_P2.tsv)
 
 
-## Example 2 : Identifying peptide markers based on their observed m/z
+## Example 3 : Identifying peptide markers based on their observed m/z
 
 This example explains how to determine a marker's peptide sequence from its observed m/z using FASTA sequences. This can serve two purposes: first, to verify the consistency of MS data with the genetic material, and second, to obtain the precise theoretical mass of peptides, which can aid in classifying new MS spectra.
 
