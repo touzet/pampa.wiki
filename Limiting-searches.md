@@ -48,7 +48,7 @@ OX=35500 GN=COL1A1
 
 ## Examples for peptide tables
 
-The same logic applies to select peptide markers in a peptide tables. Besides OS, OX, and GN token, the constrains can also apply to 
+The same logic applies to select peptide markers in a peptide tables. Besides OS, OX, and GN token, the constraints can also apply to 
 PTM  and Status token.
 
 ```
