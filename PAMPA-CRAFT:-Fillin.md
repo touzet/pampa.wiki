@@ -84,7 +84,7 @@ See the result file: [output_P2.tsv](https://github.com/touzet/pampa/blob/main/W
 
 ## Example 2 : Identifying peptide markers based on their observed m/z
 
-You have 
+This example explains how to determine a marker's peptide sequence from its observed m/z using FASTA sequences. This can serve two purposes: first, to verify the consistency of MS data with the genetic material, and second, to obtain the precise theoretical mass of peptides, which can aid in classifying new MS spectra.
 
 1. Create the peptide table to supplement as below.
 
@@ -117,6 +117,7 @@ Here, we re-use the same FASTA file as in Example 1. The option -e is mandatory 
 |Mus musculus|C|GEPGPAGSVGPVGAVGPR|1592.8027106935199|2H|889|COL1A2|NP_031769.2|985|1002|
 |Mus musculus|C|GATGLPGVAGAPGLPGPR|1592.83909658268|3H|220|COL1A2|NP_031769.2|316|333|
 
-As you can see, the program correctly infers peptide sequences, PTMs and positions for markers A and B. There are two suggestions for marker C, the first one at position 889 and the other one at position 220. Since C is reputed to be at position 889, the peptide at poition 220 should be discarded. This is achieved by modifying the output file manually. 
+As you can see, the program correctly infers the peptide sequences, PTMs, and positions for markers A and B. For marker C, two suggestions are provided: one at position 889 and another at position 220. Since C is known to be at position 889, the peptide at position 220 should be discarded. This can be done by manually modifying the output file.
+
 
 Download the file: output_mouse_ABC.tsv
