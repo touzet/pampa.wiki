@@ -2,7 +2,8 @@ This option allows to fill in missing fields in a peptide table.
 
 PAMPA CRAFT fillin can automatically compute masses for peptides that lack  this information.  Peptide mass is computed from the peptide sequence and the PTM description. If no PTM description is provided, PTMs are determined automatically based on the rules outlined in the [[PTMs]] page. If FASTA sequences are provided, it can calculate peptide positions or, conversely, deduce the sequence of a peptide marker from its position in the sequence or in the helical region. If only the mass is available, it will search for all tryptic peptides whose mass is compatible. If a taxonomy is provided, it can also add taxonomic information, such as the family, the common name.
 
-It is of particular interest, for instance, in supplementing a manually created peptide table from partial data available in the literature. 
+It is of particular interest, for instance, in supplementing a manually created peptide table from partial data available in the literature or
+to cross-check information for peptides.
 
 ## Usage
 
@@ -49,10 +50,12 @@ The full description of the syntax is given in section [[Taxonomy]].
 
 ## Example 1 : Adding and modifying PTMs 
 
-The peptide G of _Canis lupus_ is known to have sequence "GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR" and m/z 2999.5 (5 hydroxyprolines).
-You would like to add m/z values for 4 hydroxyprolines and also to allow for one deamidation.
+The peptide G of _Canis lupus_ is known to be  "GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR" with m/z 2999.5 with 5 hydroxyprolines.
+You would like to add m/z for 4 hydroxyprolines. The peptide table should also account for one possible deamidation.
 
-1. Create the peptide table below.
+1. Create the peptide table as below. The values in the PTM column  follow the [[PTMs]] syntax.
+The row for 5H is provided as a reference and is optional.
+
 
 |Taxon|Marker|Sequence|PTM|Mass|
 |-----|------|--------|---|----|
@@ -64,7 +67,6 @@ You would like to add m/z values for 4 hydroxyprolines and also to allow for one
 Download the file: table_dog_G.tsv
 
 
-The values in the PTM column fullfil the [[PTMs]] syntax.
 
 2. Type the command:
 ````
