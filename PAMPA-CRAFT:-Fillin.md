@@ -50,11 +50,11 @@ The full description of the syntax is given in section [[Taxonomy]].
 
 ## Example 1 : Adding and modifying PTMs 
 
-The peptide G of _Canis lupus_ is known to be  "GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR" with m/z 2999.5 with 5 hydroxyprolines.
-You would like to add m/z for 4 hydroxyprolines. The peptide table should also account for one possible deamidation.
+The peptide G of _Canis lupus_ is known to be have the sequence "GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR" and m/z 2999.5 (with 5 hydroxyprolines).
+You would like to add m/z for 4 hydroxyprolines, and the peptide table should also account for one possible deamidation.
 
 1. Create the peptide table as below. The values in the PTM column  follow the [[PTMs]] syntax.
-The row for 5H is provided as a reference and is optional.
+The row for 5H is provided as a reference and is optional. The three other lines correspond to the new values.
 
 
 |Taxon|Marker|Sequence|PTM|Mass|
@@ -64,7 +64,7 @@ The row for 5H is provided as a reference and is optional.
 |Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|5H1D|
 |Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|4H1D|	
 
-Download the file: table_dog_G.tsv
+Download the file: [table_dog_G.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/table_dog_G.tsv)
 
 
 
@@ -83,7 +83,7 @@ python3 pampa_craft.py --fillin -p table_dog_G.tsv -o output_dog_G.tsv
 |Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|5H1D|3000.49088668482|
 |Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|4H1D|2984.49597168482	|
 
-Download the file: 
+Download the file: [output_dog_G.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/output_dog_G.tsv)
 
 ## Example 2 : Identifying peptide markers based on their positions within the helical region
 
