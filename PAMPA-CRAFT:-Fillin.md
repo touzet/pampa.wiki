@@ -1,9 +1,8 @@
-This option allows to fill in missing fields in a peptide table. It is of particular interest, for instance, in supplementing a manually created peptide table from partial data available in the literature or to identify markers characterized by their location in the amino-acids sequence.
+This option allows to fill in missing fields in a peptide table. 
 
-It can automatically compute masses for peptides that lack  this information.  Peptide mass is computed from the peptide sequence and the PTM description. If no PTM description is provided, PTMs are determined automatically based on the rules outlined in the [[PTMs]] page. 
+PAMPA CRAFT fillin can automatically compute masses for peptides that lack  this information.  Peptide mass is computed from the peptide sequence and the PTM description. If no PTM description is provided, PTMs are determined automatically based on the rules outlined in the [[PTMs]] page. If FASTA sequences are provided, it can calculate peptide positions or, conversely, deduce the sequence of a peptide marker from its position in the sequence or in the helical region. If only the mass is available, it will search for all tryptic peptides whose mass is compatible. If a taxonomy is provided, it can also add taxonomic information, such as the family, the common name.
 
-If FASTA sequences are provided, it can calculate peptide positions or, conversely, deduce the sequence of a peptide marker from its position in the sequence. If only the mass is available, it will search for all tryptic peptides whose mass is compatible.
-
+It is of particular interest, for instance, in supplementing a manually created peptide table from partial data available in the literature. 
 
 ## Usage
 
@@ -20,7 +19,7 @@ If FASTA sequences are provided, it can calculate peptide positions or, converse
 
 #### Peptide table (-p)
 
-Name of the peptide table to complete. PAMPA CRAFT will attempt to fill in all blank cells and blank columns.
+Name of the peptide table to complete. PAMPA CRAFT --fillin will attempt to fill in all blank cells and blank columns.
 
 #### Output file (-o)
 
@@ -30,13 +29,15 @@ Name of the new table obtained by completion of the input table.
 
 This option is used when peptide sequences are guessed from their observed mass. 
 
-
 #### Taxonomy (-t)
+
+Name of a taxonomy file that will be used to infer taxonomic information: genus, family, order, common name, TaxID, taxon name for example.
+
 
 ## Example 1 : Identifying peptide markers based on their positions within the helical region.
 
 Marker P2 is defined by its position in the helical region (292 in COL1A2) and its length (18 amino acids) in mammals
-In this example, the goal is to identify the sequence of marker P2 in three murine species: Mus musculus, Rattus norvegicus, and Rattus rattus. Additionally, you want to compute the corresponding PTMs and mass, and verify whether the peptide undergoes enzymatic digestion.
+In this example, the goal is to identify the sequence of marker P2 in three murine species: _Mus musculus_, _Rattus norvegicus_, and _Rattus rattus_. Additionally, you want to compute the corresponding PTMs and mass, and verify whether the peptide undergoes enzymatic digestion.
  
 1. Create a FASTA file containing the COL1A2 sequences for _Mus musculus_,  _Rattus norvegicus_ and _Rattus rattus_: murine.fasta
 
