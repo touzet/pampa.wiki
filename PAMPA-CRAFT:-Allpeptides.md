@@ -1,8 +1,9 @@
 The allpeptides module allows to infer all tryptic peptides from a set of FASTA sequences through in silico digestion. Masses are automatically computed using PTM inference (see [[PTMs]]). 
 By default, length of the peptides ranges from 10 to 30 amino-acids, and in silico digestion allows up to one missed cleavages. These values can be modified in the config.json file, that is included in PAMPA distribution. As an option, allpeptide can be followed by a peak selection step when a collection of MS spectra for the same organism are available.
 
+## Usage
+
 ```
-usage:
 pampa_craft --allpeptides
    -f FASTA      Fasta file for new species
    -d DIRECTORY  Directory containing Fasta files for new species
@@ -40,7 +41,7 @@ The error margin is related to the resolution of the mass spectrometer, that is 
 This is the name of the new table containing tryptic peptides created by the program. 
 
 
-#### Examples
+## Example
 
 ```
 python3 pampa_craft.py --allpeptides -s SPECTRA_DIR -e 0.1 -f sequences.fasta -o outpute_table.tsv
