@@ -48,18 +48,20 @@ Name of a taxonomy file that will be used to infer taxonomic information: genus,
 The full description of the syntax is given in section [[Taxonomy]].
 
 
-## Example 1 : Identifying peptide markers based on their positions within the helical region.
+## Example 1 : Identifying peptide markers based on their positions within the helical region
 
 Marker P2 is defined by its position in the helical region (292 in COL1A2) and its length (18 amino acids) in mammals
 In this example, the goal is to identify the sequence of marker P2 in three murine species: _Mus musculus_, _Rattus norvegicus_, and _Rattus rattus_. Additionally, you want to compute the corresponding PTMs and mass, and verify whether the peptide undergoes enzymatic digestion.
  
-1. Create a FASTA file containing the COL1A2 sequences for _Mus musculus_,  _Rattus norvegicus_ and _Rattus rattus_: murine.fasta
+1. Create a FASTA file containing the COL1A2 sequences for _Mus musculus_,  _Rattus norvegicus_ and _Rattus rattus_.
+
+Download the file : TO DO 
 
 2. Create a peptide table to document the information you have about P2 (length, helical position, gene) and the information you aim to obtain (sequence, mass, PTMs, digestion) for your species.
 
 | Taxon | Marker | Sequence | Mass | PTM | Hel | Length | Gene | Digested|
 |-------|--------|----------|------|-----|-----|--------|------|---------|
-|       |   P2   |          |      |     | 292 |   18   |COL1A2|
+|       |   P2   |          |      |     | 292 |   18   |COL1A2|         |
 
 Download the file: [table_P2.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/table_P2.tsv)
 
@@ -80,3 +82,41 @@ The resulting peptide table output_P2.tsv is as follows.
 See the result file: [output_P2.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/output_P2.tsv)
 
 
+## Example 2 : Identifying peptide markers based on their observed m/z
+
+You have 
+
+1. Create the peptide table to supplement as below.
+
+|    Taxon     | Marker | Sequence |   Mass  | PTM | Hel | Gene | SeqID| Begin | End |
+|--------------|--------|----------|---------|-----|-----|------|------|-------|-----|
+| Mus musculus |   A    |          |  1178.6 |     |     |COL1A2|      |       |     |
+| Mus musculus |   A    |          |  1194.6 |     |     |COL1A2|      |       |     |
+| Mus musculus |   B    |          |  1453.7 |     |     |COL1A2|      |       |     |
+| Mus musculus |   C    |          |  1592.8 |     |     |COL1A2|      |       |     |
+
+The empty columns are for the field that you want to compute, the peptide sequence, the PTMs, the position in the helical region, the Sequence identifier, the begin and end positions in the sequence.
+
+Download the file: table_mouse_ABC.tsv
+
+2. Type the command line
+
+````
+python3 pampa_craft.py --fillin -p table_mouse_ABC.tsv -f murine.fasta -e 0.1 -o output_mouse_ABC.tsv
+````
+Here, we re-use the same FASTA file as in Example 1. The option -e is mandatory in this example: it allows to specify a error margin tolerance between the observed m/z, in the table, and the theoretical mass computed by PAMPA.
+
+3. The result file is as follows.
+
+
+|Taxon|Marker|Sequence|Mass|PTM|Hel|Gene|SeqID|Begin|End|
+|-----|------|--------|----|---|---|----|-----|-----|---|
+|Mus musculus|A|SGQPGPVGPAGVR|1178.62764612314|0H|978|COL1A2|NP_031769.2|1074|1086|
+|Mus musculus|A|SGQPGPVGPAGVR|1194.62256112314|1H|978|COL1A2|NP_031769.2|1074|1086|
+|Mus musculus|B|GLPGEFGLPGPAGPR|1453.74340491225|2H|484|COL1A2|NP_031769.2|580|594|
+|Mus musculus|C|GEPGPAGSVGPVGAVGPR|1592.8027106935199|2H|889|COL1A2|NP_031769.2|985|1002|
+|Mus musculus|C|GATGLPGVAGAPGLPGPR|1592.83909658268|3H|220|COL1A2|NP_031769.2|316|333|
+
+As you can see, the program correctly infers peptide sequences, PTMs and positions for markers A and B. There are two suggestions for marker C, the first one at position 889 and the other one at position 220. Since C is reputed to be at position 889, the peptide at poition 220 should be discarded. This is achieved by modifying the output file manually. 
+
+Download the file: output_mouse_ABC.tsv
