@@ -14,7 +14,7 @@ It is of particular interest, for instance, in supplementing a manually created 
    -l LIMIT         Limit file to specify constraints on the set of sequences
    -t TAXONOMY      Taxonomy (TSV file)    
    -o OUTPUT        Path to the output file (new peptide table)
-   -e ERROR         Error margin tolerance (needed for
+   -e ERROR         Error margin tolerance (needed for characterization of peptides from their mass)
 ```
 
 #### Peptide table (-p)
@@ -47,7 +47,7 @@ In this example, the goal is to identify the sequence of marker P2 in three muri
 |-------|--------|----------|------|-----|-----|--------|------|---------|
 |       |   P2   |          |      |     | 292 |   18   |COL1A2|
 
-Download the file: table_P2.tsv
+Download the file: https://github.com/touzet/pampa/blob/main/Wiki_examples/table_P2.tsv
 
 3. Type the command.
 
