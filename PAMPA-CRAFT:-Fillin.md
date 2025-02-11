@@ -91,8 +91,9 @@ Marker P2 is defined  in mammals by its start position in the helical region (29
 In this example, the goal is to identify the sequence of marker P2 in three murine species: _Mus musculus_, _Rattus norvegicus_, and _Rattus rattus_. Additionally, you want to compute the corresponding PTMs and mass, and verify whether the peptide undergoes enzymatic digestion.
  
 1. Create a FASTA file containing the COL1A2 sequences for _Mus musculus_,  _Rattus norvegicus_ and _Rattus rattus_.
+The FASTA heading should follow the rules described in the section [[FASTA sequences]].
 
-Download the file : TO DO 
+Download the file : [murine.fasta](https://github.com/touzet/pampa/blob/main/Wiki_examples/murine.fasta)
 
 2. Create a peptide table to document the information you have about P2 (length, helical position, gene) and the information you aim to obtain (sequence, mass, PTMs, digestion) for your species.
 
