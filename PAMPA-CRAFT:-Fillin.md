@@ -95,9 +95,9 @@ This example explains how to determine a marker's peptide sequence from its obse
 | Mus musculus |   B    |          |  1453.7 |     |     |COL1A2|      |       |     |
 | Mus musculus |   C    |          |  1592.8 |     |     |COL1A2|      |       |     |
 
-The empty columns are for the field that you want to compute, the peptide sequence, the PTMs, the position in the helical region, the Sequence identifier, the begin and end positions in the sequence.
+The empty columns are for the fields that you want to compute: the peptide sequence, the PTMs, the position in the helical region, the Sequence identifier, the begin and end positions in the sequence.
 
-Download the file: table_mouse_ABC.tsv
+Download the file: [table_mouse_ABC.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/table_mouse_ABC.tsv)
 
 2. Type the command line
 
@@ -120,4 +120,4 @@ Here, we re-use the same FASTA file as in Example 1. The option -e is mandatory 
 As you can see, the program correctly infers the peptide sequences, PTMs, and positions for markers A and B. For marker C, two suggestions are provided: one at position 889 and another at position 220. Since C is known to be at position 889, the peptide at position 220 should be discarded. This can be done by manually modifying the output file.
 
 
-Download the file: output_mouse_ABC.tsv
+Download the file: [output_mouse_ABC.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/output_mouse_ABC.tsv)
