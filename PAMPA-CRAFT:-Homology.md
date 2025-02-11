@@ -47,7 +47,7 @@ This is the name of the new peptide table created by the program, that contains 
 
 Download the file: [LutraLutra.fasta](https://github.com/touzet/pampa/blob/main/Wiki_examples/LutraLutra.fasta)
 
-2. Create a peptide table for the markers of __Meles meles__. 
+2. Create a peptide table for the markers of _Meles meles_. 
 
 |Taxon |	Sequence | PTM	|Marker |	Gene |
 |--------|---------------|------|-------|---------|
