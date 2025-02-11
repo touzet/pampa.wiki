@@ -25,6 +25,19 @@ Name of the peptide table to complete. PAMPA CRAFT --fillin will attempt to fill
 
 Name of the new table obtained by completion of the input table.  
 
+
+#### Target sequences (-f, -d and -l)
+
+The target sequences are the amino-acids sequences that will be used to supplement the markers.  Those sequences can be available either in a (multi-)FASTA file (-f option), or in a directory containing FASTA files (-d option). In both cases, the set of sequences can optionally be _limited_ to a subset of organisms, molecules or sequence identifiers with -l option. 
+
+_Option -f :_ The specified file can contain an arbitrary number of FASTA sequences, coming from various organisms. Refer to the [FASTA sequences](#FASTA-sequences) section for details on the syntax used in FASTA headings.
+
+_Option -d:_ The directory can contain an arbitrary number of FASTA files, following the same requirements as with '-f' option.
+Only files with extension _.fa_ or _.fasta_ will be examined. 
+
+_Option -l:_ This option allows to filter the set of FASTA sequences to limit the selection according to the organism (OS=), the taxid (OX=), the gene name (GN=), the sequence identifier (SeqID=). The full description is given in section [[Limiting searches]].
+
+
 #### Error margin tolerance (-e)
 
 This option is used when peptide sequences are guessed from their observed mass. 
@@ -32,6 +45,7 @@ This option is used when peptide sequences are guessed from their observed mass.
 #### Taxonomy (-t)
 
 Name of a taxonomy file that will be used to infer taxonomic information: genus, family, order, common name, TaxID, taxon name for example.
+The full description of the syntax is given in section [[Taxonomy]].
 
 
 ## Example 1 : Identifying peptide markers based on their positions within the helical region.
