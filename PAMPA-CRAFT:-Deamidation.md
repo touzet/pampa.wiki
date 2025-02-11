@@ -1,6 +1,5 @@
 The deamidation modules  takes as input a peptide table, and adds deamidation modifications.
-It applies up to one deamidation to peptide markers containing at least one asparagine or glutamine and have not yet undergone deamidation.
-This increases the peptide's mass by 0.984016 Da. By default, all markers are processed.  The list of peptide markers to process can be adjusted with the -l option. 
+It applies up to one deamidation to peptide markers containing at least one asparagine or glutamine and that have not yet undergone deamidation. This increases the peptide's mass by 0.984016 Da. By default, all markers are processed.  The list of peptide markers to process can be adjusted with the -l option. 
 
 ### Usage
 
@@ -12,7 +11,7 @@ This command generates a new peptide table, table_B, which includes all markers 
 
 #### Peptide table (-p)
 
-This table contains the list of peptide markers that will be used as models to find new markers in new sequences by homology. The format of this table is described in [[Peptide tables]].
+This table contains the original peptide markers. The format of this table is described in [[Peptide tables]].
 
 
 #### Limiting file -l
