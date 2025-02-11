@@ -47,7 +47,7 @@ In this example, the goal is to identify the sequence of marker P2 in three muri
 |-------|--------|----------|------|-----|-----|--------|------|---------|
 |       |   P2   |          |      |     | 292 |   18   |COL1A2|
 
-Download the file: https://github.com/touzet/pampa/blob/main/Wiki_examples/table_P2.tsv
+Download the file: [table_P2.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/table_P2.tsv)
 
 3. Type the command.
 
@@ -63,6 +63,6 @@ The resulting peptide table output_P2.tsv is as follows.
 |Rattus norvegicus|	P2|	GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H	|292|	18|	COL1A2| Yes |
 |Mus musculus|	P2	| GSPGEAGSAGPAGPPGLR|	1566.75067512066|	2H|	292|	18|	COL1A2| Yes |
 
-See the result file: output_P2.tsv
+See the result file: [output_P2.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/output_P2.tsv)
 
 
