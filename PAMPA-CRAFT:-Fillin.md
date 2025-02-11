@@ -49,11 +49,39 @@ The full description of the syntax is given in section [[Taxonomy]].
 
 ## Example 1 : Adding and modifying PTMs 
 
-The peptide F of _Mus musculus_ is known to have sequence "GLTGPIGPPGPAGAPGDKGEAGPSGPPGPTGAR" and m/z 2895.4 (3 hydroxyprolines).
-You would like to add F+16 (4 hydroxyprolines) and also to allow for one deamidation.
+The peptide G of _Canis lupus_ is known to have sequence "GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR" and m/z 2999.5 (5 hydroxyprolines).
+You would like to add m/z values for 4 hydroxyprolines and also to allow for one deamidation.
+
+1. Create the peptide table below.
+
+|Taxon|Marker|Sequence|PTM|Mass|
+|-----|------|--------|---|----|
+|Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|5H|2999.5|
+|Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|4H|
+|Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|5H1D|
+|Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|4H1D|	
+
+Download the file: table_dog_G.tsv
 
 
+The values in the PTM column fullfil the [[PTMs]] syntax.
 
+2. Type the command:
+````
+python3 pampa_craft.py --fillin -p table_dog_G.tsv -o output_dog_G.tsv
+````
+
+3. The result file is output_dog_G.tsv and looks like below.
+
+
+|Taxon|Marker|Sequence|PTM|Mass|
+|-----|------|--------|---|----|
+|Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|5H|2999.5|
+|Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|4H|2983.51195568482|
+|Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|5H1D|3000.49088668482|
+|Canis lupus|G|GPSGEPGTAGPPGTPGPQGLLGAPGILGLPGSR|4H1D|2984.49597168482	|
+
+Download the file: 
 
 ## Example 2 : Identifying peptide markers based on their positions within the helical region
 
