@@ -127,7 +127,7 @@ This option is for the name of the main output file, in TSV format. You can incl
 
 ## Selection of organisms, basic usage 
 
-With the option --mammals, PAMPA utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for mammals. The markers are accessible through _peptide tables_, which are distributed with the code (see the [Peptide tables](Peptide tables) page) along with the taxonomy (see the [[Taxonomy]] page). Please avoid modifying these files in PAMPA source code, as it may damage the behaviour of the program. 
+With the option --mammals, PAMPA utilizes a predefined set of peptide markers in conjunction with the NCBI taxonomy for mammals. The markers are accessible through _peptide tables_, which are distributed with the code (see the [[Peptide tables]] page) along with the taxonomy (see the [[Taxonomy]] page). Please avoid modifying these files in PAMPA source code, as it may damage the behaviour of the program. 
 
 If you want to use custom peptide tables containing  your own set of peptide markers, or generate markers form genetic sequences, you may use option -p, -t, -f and -d options, which allows for more flexibility. These options are described 
 below.  
