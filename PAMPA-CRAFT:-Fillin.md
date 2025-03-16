@@ -106,7 +106,7 @@ Download the file: [table_P2.tsv](https://github.com/touzet/pampa/blob/main/Wiki
 3. Type the command.
 
 ```
-python3 pampa_craft.py --fillin -p peptide_table_P2.tsv -f murine.fasta -o output_P2.tsv 
+python3 pampa_craft.py --fillin -p table_P2.tsv -f murine.fasta -o output_P2.tsv 
 ```
 
 The resulting peptide table output_P2.tsv is as follows.
