@@ -97,9 +97,9 @@ Download the file : [murine.fasta](https://github.com/touzet/pampa/blob/main/Wik
 
 2. Create a peptide table to document the information you have about P2 (length, helical position, gene) and the information you aim to obtain (sequence, mass, PTMs, digestion) for your species.
 
-| Taxon | Marker | Sequence | Mass | PTM | Hel | Length | Gene | Digested|
-|-------|--------|----------|------|-----|-----|--------|------|---------|
-|       |   P2   |          |      |     | 292 |   18   |COL1A2|         |
+| Taxon | Marker | Sequence | Mass | PTM | Hel | Length | Gene | Digestion|
+|-------|--------|----------|------|-----|-----|--------|------|----------|
+|       |   P2   |          |      |     | 292 |   18   |COL1A2|          |
 
 Download the file: [table_P2.tsv](https://github.com/touzet/pampa/blob/main/Wiki_examples/table_P2.tsv)
 
@@ -111,8 +111,8 @@ python3 pampa_craft.py --fillin -p table_P2.tsv -f murine.fasta -o output_P2.tsv
 
 The resulting peptide table output_P2.tsv is as follows.
 
-| Taxon | Marker | Sequence | Mass | PTM | Hel | Length	| Gene | Digested |
-|-------|--------|----------|------|-----|-----|--------|------|----------|
+| Taxon | Marker | Sequence | Mass | PTM | Hel | Length	| Gene | Digestion |
+|-------|--------|----------|------|-----|-----|--------|------|-----------|
 |Rattus rattus|	P2	|GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H|	292|	18|	COL1A2| Yes |
 |Rattus norvegicus|	P2|	GSPGEPGSAGPAGPPGLR|	1608.7612401848|	3H	|292|	18|	COL1A2| Yes |
 |Mus musculus|	P2	| GSPGEAGSAGPAGPPGLR|	1566.75067512066|	2H|	292|	18|	COL1A2| Yes |
