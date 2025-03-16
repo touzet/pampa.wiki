@@ -51,7 +51,7 @@ Warnings generated during execution are reported in the warning.log file.
 
 
 
-## Full Command-line
+## Full command-line
 
 ```
 python3 pampa_classify.py 
