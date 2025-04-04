@@ -17,7 +17,7 @@ pampa_craft --allpeptides
 
 #### Target sequences (-f, -d and -l)
 
-The target sequences consist of amino acid sequences in FASTA format that will undergo tryptic digestion. These sequences can be provided either as a (multi-)FASTA file (using the -f option) or as multiple FASTA files within a directory (using the -d option). The use of either -f or -d is required. Additionally, users have the option to selectively limit the set of sequences to a specific subset of organisms, molecules, or sequence identifiers using the -l option.
+The target sequences consist of amino acid sequences in FASTA format that will undergo enzymatic digestion. These sequences can be provided either as a (multi-)FASTA file (using the -f option) or as multiple FASTA files within a directory (using the -d option). The use of either -f or -d is required. Additionally, users have the option to selectively limit the set of sequences to a specific subset of organisms, molecules, or sequence identifiers using the -l option.
 
 _Option -f :_ The specified file can contain an arbitrary number of FASTA sequences, coming from various organisms. Refer to the [FASTA sequences](#FASTA sequences) section for details on the syntax used in FASTA headings.
 
@@ -26,16 +26,10 @@ Only files with extension _.fa_ or _.fasta_ will be examined.
 
 _Option -l:_ This option allows to filter the set of FASTA sequences to limit the selection according to the organism (OS=), the taxid (OX=), the gene name (GN=), the sequence identifier (SeqID=). The full description of the syntax is given in section [Limiting searches](#Limiting-searches).
 
-#### Mass spectra (-s) 
+#### Mass spectra (-s) and error margin tolerance (-e)
 
-
-See [[Mass spectra]] for more information about the format and the requirements.
-
- 
-#### Error margin tolerance (-e)
-
-When the option -s is used, 
-See [[Mass spectra]] for more information about -e. 
+Those two parameters come together and are optional. When all FASTA sequences are from a single species and mass spectra are available for that species, these parameters allow for the selection of only those peptides whose mass matches the observed peaks (up to -e).
+See [[Mass spectra]] for more information about the format of the spectra and the usage of -e.
 
 #### Output file (-o)
 
