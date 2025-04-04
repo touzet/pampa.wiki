@@ -1,10 +1,9 @@
 PAMPA is designed to handle  MS mass spectra, such as MALDI-TOF or MALDI-FT ICR spectra.
 Note that spectra must undergo mandatory deisotoping and calibration steps before being processed by PAMPA.
 
-## Mass spectra (-s),  recognized formats
+## Mass spectra (-s)
 
-The program processes a batch of mass spectra simultaneously. All mass spectra files should be placed within the same folder.
-There a three recognized formats: CSV, MGF and mzML.
+The program processes a batch of mass spectra simultaneously. All mass spectra files should be placed in a same folder, and the folder path is provided as parameter to -s. There are three recognized formats: CSV, MGF and mzML.
 
 **CSV format :**  It consists of two columns. The first column is designated for mass (m/z), and the second column records intensity (I). Columns are separated by either a comma (',') or a semicolon (';'). Each file contains one spectrum. The initial row serves as the header. Name of the file : .csv or .CSV
 
@@ -12,7 +11,7 @@ There a three recognized formats: CSV, MGF and mzML.
 
 **mzML format :** see https://www.psidev.info/mzML.  With this format, a single file can contain several spectra. Name of the file: .mzML
 
-Any other files present will be disregarded. 
+Any other files present in the folder will be disregarded. 
  
 ## Error margin tolerance (-e)
 
