@@ -44,6 +44,9 @@ python3 pampa_craft.py --allpeptides -f sheep.fasta -o table_sheep.tsv
 
 This command generates all tryptic peptides from the _Ovis aries_ COL1A1 and COL1A2 sequences, available in sheep.fasta, and creates the corresponding peptide table table_sheep.tsv. This peptide table is ready to be used for species identification with PAMPA CLASSIFY.
 
+Download the FASTA file: [sheep.fasta](https://github.com/touzet/pampa/blob/main/Wiki_examples/sheep.fasta)
+
+
 ```
 python3 pampa_craft.py --allpeptides -f sheep.fasta -s SPECTRA_SHEEP -e 0.1 -o table_sheep_filtered.tsv
 ```
@@ -51,3 +54,4 @@ python3 pampa_craft.py --allpeptides -f sheep.fasta -s SPECTRA_SHEEP -e 0.1 -o t
 This second command selects peptides that match peaks observed in at least half of the mass spectra present in SPECTRA_SHEEP.
 The resulting peptide table is table_sheep_filtered.tsv. Note that it allows for hydroxylation, and also for deamidations.
 
+Download the spectra: [SPECTRA_SHEEP.zip](https://github.com/touzet/pampa/blob/main/Wiki_examples/SPECTRA_SHEEP.zip) (source:  ) 
