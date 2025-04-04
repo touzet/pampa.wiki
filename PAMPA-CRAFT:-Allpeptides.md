@@ -54,4 +54,4 @@ python3 pampa_craft.py --allpeptides -f sheep.fasta -s SPECTRA_SHEEP -e 0.1 -o t
 This second command selects peptides that match peaks observed in at least half of the mass spectra present in SPECTRA_SHEEP.
 The resulting peptide table is table_sheep_filtered.tsv. Note that it allows for hydroxylation, and also for deamidations.
 
-Download the spectra: [SPECTRA_SHEEP.zip](https://github.com/touzet/pampa/blob/main/Wiki_examples/SPECTRA_SHEEP.zip) (source:  ) 
+Download the spectra: [SPECTRA_SHEEP.zip](https://github.com/touzet/pampa/blob/main/Wiki_examples/SPECTRA_SHEEP.zip) (source: https://zenodo.org/records/6967158 ) 
