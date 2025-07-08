@@ -6,7 +6,7 @@ PAMPA CLASSIFY is capable of processing any number of mass spectra in a single r
 
 In its most basic usage, PAMPA CLASSIFY requires four parameters:
 
-*  -s:  path to the spectra files to process.  Authorized formats are cvs, mgd and mzML. See [[Mass spectra]]
+*  -s:  path to the spectra files to process.  Authorized formats are cvs, mgf and mzML. See [[Mass spectra]]
 *  -e:  error margin tolerance for the peaks (in Dalton or ppm),
 * --mammals: use all mammals for the search, 
 *  -o:  name of the main output file .
