@@ -36,6 +36,7 @@ The list of available enzymes is
 * "trypsin_exception"
 
 Make sure to match the exact wording, including all special characters (such as spaces, '-', and '_').
+
 To use your edited config file when launching PAMPA, use the -c option.
 
 
