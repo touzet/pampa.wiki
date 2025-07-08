@@ -1,3 +1,5 @@
+## General principle
+
 Several modules of PAMPA apply in silico digestion to generate peptides from protein sequences:
 * Classify, when using FASTA sequences insetad of a peptide table to achieve species identification
 * Homology, to check wether the peptides found by sequence alignment are correctly cleaved
@@ -12,7 +14,8 @@ By default, PAMPA generates all tryptic peptides from 12 to 33 amino acids, and 
 **Web interface**: all values can be changed in the <i>Parameters for in silico digestion</i> panel.
 
 
-**Command-line**: you can copy the config.json file and create your own config file  with the desired values
+**Command-line**: you can copy the config.json file and create your own config file  
+with the desired values. 
 
 ``
 "enzyme": "trypsin",
@@ -21,7 +24,20 @@ By default, PAMPA generates all tryptic peptides from 12 to 33 amino acids, and 
 "max_peptide_length":33,
 ''
 
-The list of enzymes is available at 
+The list of available enzymes is
+* "arg-c"
+* "asp-n"
+* "chymotrypsin high specificity"
+* "chymotrypsin low specificity"
+* "glutamyl endopeptidase"
+* "pepsin ph1.3"
+* "pepsin ph2.0"
+* "proline endopeptidase"
+* "trypsin"
+* "trypsin_exception"
 
-The option to use 
+Be careful to respect the wording and all special characters (blank, '-', '_')
+
+The option to use your edited config file when launching PAMPA is "-c".
+
 
