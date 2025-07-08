@@ -1,6 +1,6 @@
 ## General principle
 
-Several modules of PAMPA apply in silico digestion to generate peptides from protein sequences:
+Several PAMPA modules use in silico digestion to produce peptides from protein sequences:
 * Classify, when using FASTA sequences insetad of a peptide table to achieve species identification
 * Homology, to check wether the peptides found by sequence alignment are correctly cleaved
 * Allpeptides, to generate all possible peptides and use them in a peptide table
