@@ -4,4 +4,24 @@ Several modules of PAMPA apply in silico digestion to generate peptides from pro
 * Allpeptides, to generate all possible peptides and use them in a peptide table
 * Fillin, to add the digestion status in the peptide table.
 
-By default, PAMPA generates all tryptic peptides from and enables up to one missed cleavage site. 
+By default, PAMPA generates all tryptic peptides from 12 to 33 amino acids, and enables up to one missed cleavage site. 
+
+## Modification of the digestion scheme
+
+
+**Web interface**: all values can be changed in the <i>Parameters for in silico digestion</i> panel.
+
+
+**Command-line**: you can copy the config.json file and create your own config file  with the desired values
+
+``
+"enzyme": "trypsin",
+"number_of_missed_cleavages": 1,
+"min_peptide_length":12,
+"max_peptide_length":33,
+''
+
+The list of enzymes is available at 
+
+The option to use 
+
