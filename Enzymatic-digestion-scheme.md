@@ -17,12 +17,12 @@ By default, PAMPA generates all tryptic peptides from 12 to 33 amino acids, and 
 **Command-line**: you can copy the config.json file and create your own config file  
 with the desired values. 
 
-``
+```
 "enzyme": "trypsin",
 "number_of_missed_cleavages": 1,
 "min_peptide_length":12,
 "max_peptide_length":33,
-''
+```
 
 The list of available enzymes is
 * "arg-c"
