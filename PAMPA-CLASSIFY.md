@@ -147,7 +147,7 @@ When no peptide markers are available, it is possible to provide FASTA sequences
 
 The provided sequences can be available either in a (multi-)FASTA file ('-f'option), or in a directory containing FASTA files ('-d' option). In both cases, the set of sequences can optionally be _limited_ to a subset of organisms, molecules or sequence identifiers with '-l' option.
 
-_Option -f :_ The specified file can contain an arbitrary number of FASTA sequences, coming from various organisms. Refer to the [FASTA sequences](#FASTA sequences) section for details on the syntax used in FASTA headings.
+_Option -f :_ The specified file can contain an arbitrary number of FASTA sequences, coming from various organisms. Refer to the [[FASTA sequences]] section for details on the syntax used in FASTA headings.
 
 _Option -d:_ The directory can contain an arbitrary number of FASTA files, following the same requirements as with '-f' option.
 Only files with extension _.fa_ or _.fasta_ will be examined. 
