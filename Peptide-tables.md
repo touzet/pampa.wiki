@@ -47,4 +47,4 @@ at https://docs.google.com/spreadsheets/d/1nwELNshZxF0h6DkIFNAYXDJqmq4NOSUOLWQlT
 
 How to utilize peptide tables to analyse MS spectra and identify associated species: [[PAMPA CLASSIFY]]
 
-How to construct peptide tables from know markers or from FASTA sequences : [[PAMPA CRAFT]]
+How to construct peptide tables from known markers or from FASTA sequences : [[PAMPA CRAFT]]
