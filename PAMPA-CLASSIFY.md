@@ -64,7 +64,7 @@ python3 pampa_classify.py
 	[-t TAXONOMY]
 	[-n NEIGHBOURING]
 	[-a]
-        [--deamidation]
+	[--deamidation]
 
 This script is for species identification.
 
