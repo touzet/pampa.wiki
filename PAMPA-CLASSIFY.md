@@ -74,7 +74,7 @@ options:
 Mandatory options:
   -s SPECTRA            Path to the spectra files 
   -e ERROR              Error margin tolerance for the observation (in Dalton or ppm). 
-                        Recommended values: 0.02 for MALDI FTICR and 0.1 for MALDI TOF.
+                        Recommended values: 0.02 for MALDI-FTICR and 0.1 for MALDI-TOF.
   -o OUTPUT             Output path (should include the output file name)
 
 Selection of organisms, basic usage:
@@ -116,8 +116,8 @@ The program processes a batch of mass spectra simultaneously. All mass spectra f
 
 The error margin is related to the resolution of the mass spectrometer and its ability to distinguish closely spaced peaks. This is the
 maximal deviation between a peak and the theoretical mass of the peptide marker. This option can be expressed in Dalton or in ppm (parts per million).
- -  If the value is smaller than 1, it is assumed to be in Da (Daltons). In this case, recommended values are  0.1 for maldi TOF, and 0.01 for maldi FT.
- -  If the value is larger than 1, it is assumed to be in ppm. In this case, recommended values are 50 for maldi TOF, and 5 for maldi FTICR.
+ -  If the value is smaller than 1, it is assumed to be in Da (Daltons). In this case, recommended values are  0.1 for MALDI-TOF, and 0.02 for MALDI-FTICR.
+ -  If the value is larger than 1, it is assumed to be in ppm. In this case, recommended values are 50 for MALDI-TOF, and 5 for MALDI-FTICR.
 
 
 #### Output files (-o)
